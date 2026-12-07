@@ -33,10 +33,38 @@ const addXp = n => {
 const markMist = (key, wrong) => { if (!key) return; S.mist[key] = Math.max(0, (S.mist[key] || 0) + (wrong ? 2 : -1)); };
 
 /* ---------- voz y sonido ---------- */
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let voice = null;
 const pickVoice = () => { try { const v = speechSynthesis.getVoices(); voice = v.find(x => /en[-_]US/i.test(x.lang) && /samantha|google|female|aria|jenny/i.test(x.name)) || v.find(x => /en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; } catch (e) {} };
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
-const speak = (t, slow) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = slow ? .55 : S.rate; if (voice) u.voice = voice; speechSynthesis.speak(u); } catch (e) { toast('Este navegador no tiene voz'); } };
+let voiceOk = false, voiceWarned = false, lastU = null;
+const voiceProblem = why => {
+  if (voiceOk) return;
+  const msg = why === 'none' ? 'Este navegador no tiene voz.' : isIOS ? 'No se oye la voz: quita el modo silencio del iPhone y sube el volumen.' : 'No se oye la voz: instala la voz en inglés del teléfono (ver Ajustes ⚙️).';
+  const vi = document.getElementById('voiceInfo'); if (vi) vi.textContent = '⚠️ ' + msg;
+  if (!voiceWarned) { voiceWarned = true; toast(msg); }
+};
+const speak = (t, slow) => {
+  const ss = window.speechSynthesis;
+  if (!ss || !window.SpeechSynthesisUtterance) { voiceProblem('none'); return; }
+  if (!voice) pickVoice();
+  const go = () => {
+    try {
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'en-US'; u.rate = slow ? .55 : S.rate; u.volume = 1; u.pitch = 1;
+      if (voice) u.voice = voice;
+      let started = false;
+      u.onstart = () => { started = true; voiceOk = true; };
+      u.onend = () => { voiceOk = true; };
+      u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') voiceProblem(e.error); };
+      lastU = u; /* evita que Chrome la borre antes de hablar */
+      try { ss.resume(); } catch (e) {}
+      ss.speak(u);
+      setTimeout(() => { if (!started && !voiceOk && ss.pending !== true && !ss.speaking) voiceProblem('silent'); }, 3000);
+    } catch (e) { voiceProblem('none'); }
+  };
+  if (ss.speaking || ss.pending) { try { ss.cancel(); } catch (e) {} setTimeout(go, 120); } else go();
+};
 let ac = null;
 const tone = notes => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); let t = ac.currentTime; notes.forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d * .8; }); } catch (e) {} };
 const sndOk = () => tone([[523, .1], [659, .1], [784, .18]]);
@@ -333,7 +361,6 @@ const challenge = () => { const q = buildReview(20); if (q) start(q, {k:'review'
 /* ---------- instalación (PWA) ---------- */
 let deferred = null;
 const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installUI(); });
 function installUI() {
   const box = $('#installBox');
@@ -351,13 +378,15 @@ const settings = () => {
   document.querySelectorAll('#speedSeg button').forEach(b => b.classList.toggle('on', +b.dataset.r === S.rate));
   try { $('#expTxt').value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) { $('#expTxt').value = ''; }
   $('#impMsg').textContent = ''; $('#setMsg').textContent = '';
+  let n = 0; try { pickVoice(); n = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).length; } catch (e) {}
+  $('#voiceInfo').textContent = voice ? `Voz: ${voice.name}` : n ? '' : 'No encontré voces en inglés en este teléfono todavía.';
   $('#unlockBtn').textContent = S.unlockAll ? '🔒 Volver a bloquear unidades' : '🔓 Abrir todas las unidades';
   show('vSet');
 };
 $('#setBtn').onclick = settings;
 $('#nameSave').onclick = () => { S.name = $('#nameIn').value.trim().slice(0, 20); save(); toast(S.name ? `¡Hola, ${S.name}! 👋` : 'Nombre borrado'); if (S.name) speak('Hello ' + S.name + '!'); };
 $('#speedSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.rate = +b.dataset.r; save(); settings(); speak('This is my voice.'); };
-$('#testVoice').onclick = () => speak('Hello! Let\'s learn English together.');
+$('#testVoice').onclick = () => { $('#voiceInfo').textContent = 'Probando…'; voiceOk = false; voiceWarned = true; speak('Hello! Let\'s learn English together.'); setTimeout(() => { if (voiceOk) $('#voiceInfo').textContent = '✅ La voz funciona' + (voice ? ` (${voice.name})` : ''); }, 1500); };
 $('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText($('#expTxt').value); toast('Código copiado 📋'); } catch (e) { $('#expTxt').select(); toast('Selecciona el texto y cópialo'); } };
 $('#impBtn').onclick = () => {
   try { const o = JSON.parse(decodeURIComponent(escape(atob($('#impTxt').value.trim())))); if (typeof o.xp !== 'number' || !o.done) throw 0; S = Object.assign(fresh(), o); save(); $('#impMsg').textContent = '✅ Progreso cargado.'; }

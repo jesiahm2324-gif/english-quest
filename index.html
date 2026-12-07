@@ -220,7 +220,11 @@ h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:900}
     <div class="row"><input class="inp" id="nameIn" maxlength="20" placeholder="Escribe tu nombre" style="font-size:16px"><button class="btn" id="nameSave" style="flex:0 0 auto">Guardar</button></div></section>
   <section class="card set"><h2>Velocidad de la voz</h2>
     <div class="seg" id="speedSeg"><button data-r=".65">🐢 Lenta</button><button data-r=".85">🙂 Normal</button><button data-r="1">🐇 Rápida</button></div>
-    <button class="btn ghost full" style="margin-top:12px" id="testVoice">🔊 Probar voz</button></section>
+    <button class="btn ghost full" style="margin-top:12px" id="testVoice">🔊 Probar voz</button>
+    <div class="msg" id="voiceInfo" role="status"></div>
+    <details style="margin-top:8px;font-size:15px"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">¿No se oye nada?</summary>
+      <p style="margin:6px 0"><b>iPhone:</b> quita el modo silencio (el botón del costado), sube el volumen y prueba otra vez. Si sigue sin sonar, ve a Ajustes → Accesibilidad → Contenido leído → Voces → Inglés y descarga una voz.</p>
+      <p style="margin:6px 0"><b>Android:</b> Ajustes → busca “Texto a voz” → motor de Google → Instalar datos de voz → English (United States). Luego cierra la app y ábrela otra vez.</p></details></section>
   <section class="card set"><h2>Pasar el progreso a otro teléfono</h2>
     <p class="muted" style="margin:0 0 8px;font-size:15px">El progreso se guarda en este teléfono. Copia este código y pégalo en el otro.</p>
     <textarea id="expTxt" readonly aria-label="Código de progreso"></textarea>

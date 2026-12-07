@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Quest</title>
+<meta name="theme-color" content="#5b3df5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: compañera de aventura para una chica de 12: ánimo sin infantilizar
+   IDEA: un pasaporte de viaje: cada unidad es un destino que se sella al aprobar
+   PICTURE: el camino de unidades en Inicio; en cada lección, la tarjeta de ejercicio grande
+   COLOUR and TYPE: violeta dominante, amarillo sol de apoyo, coral y menta para error/acierto; Nunito 800
+   LAYOUT: una columna de 680px; barra superior fija; panel de respuesta fijo abajo */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#14112b);--card:light-dark(#ffffff,#221d42);--ink:light-dark(#1f1838,#f4f1ff);--soft:light-dark(#6a6290,#b4acd8);--line:light-dark(#e3dcfb,#352d62);--vio:#5b3df5;--vio2:#4429d6;--sun:#ffc93c;--coral:#ff5d73;--mint:#16b88f;--okbg:light-dark(#dcfbf1,#123d33);--nobg:light-dark(#ffe3e7,#4a1d28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;border-radius:16px;font-weight:800;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{cursor:default}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:900}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.btn{background:var(--vio);color:#fff;padding:0 22px;box-shadow:0 4px 0 var(--vio2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--vio2)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.sun{background:var(--sun);color:#1f1838;box-shadow:0 4px 0 #d9a21b}
+.btn.full{width:100%}
+.card{background:var(--card);border-radius:22px;box-shadow:0 5px 0 var(--line)}
+.muted{color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--vio);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:58px}
+.logo{font-weight:900;font-size:20px;flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.chip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.ib{min-width:44px;min-height:44px;border-radius:12px;color:#fff;font-size:20px}
+@media(max-width:420px){.logo{font-size:16px}.chip{padding:4px 8px;font-size:14px}}
+</style>
+<header class="top" id="top"><div class="wrap">
+  <div class="logo"><span aria-hidden="true">🧭</span><span>English Quest</span></div>
+  <span class="chip" title="Días seguidos">🔥 <b id="hStreak">0</b></span>
+  <span class="chip" title="Puntos de experiencia">⚡ <b id="hXp">0</b></span>
+  <button class="ib" id="setBtn" aria-label="Ajustes">⚙️</button>
+</div></header>
+
+<style>
+.hello{padding:22px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.hello h1{font-size:clamp(28px,7vw,40px)}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) var(--p,0%),var(--line) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+.ring span{position:relative;z-index:1;font-weight:900;font-size:15px;text-align:center;line-height:1.1}
+.ring small{display:block;font-size:11px;font-weight:700;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.row .btn{white-space:nowrap;padding:0 12px}
+.banner{margin-top:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:15px}
+.banner b{display:block;font-size:16px}
+.banner .x{min-height:36px;padding:0 10px;color:var(--soft)}
+</style>
+<main class="wrap" id="vHome">
+  <section class="hello">
+    <div><h1 id="greet">¡Hola!</h1><p class="muted" style="margin:6px 0 0" id="subGreet">Tu aventura en inglés empieza aquí.</p></div>
+    <div class="ring" id="goal" aria-label="Meta diaria"><span><b id="goalTxt">0/30</b><small>meta hoy</small></span></div>
+  </section>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="reviewBtn">🔁 Repaso rápido</button>
+    <button class="btn sun" id="contBtn">▶ Continuar</button>
+  </div>
+  <div class="card banner" id="installBox" hidden>
+    <span style="font-size:30px" aria-hidden="true">📲</span>
+    <div style="flex:1"><b>Instálala en el teléfono</b><span id="installTxt"></span></div>
+    <button class="btn" id="installBtn" hidden style="padding:0 14px">Instalar</button>
+    <button class="x" id="installX" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="card banner" id="doneBox" hidden style="background:var(--sun);color:#1f1838;box-shadow:0 5px 0 #d9a21b">
+    <span style="font-size:34px" aria-hidden="true">🏆</span>
+    <div style="flex:1"><b>¡Nivel 1 completado!</b>Mira tu certificado y sigue con el Modo desafío.</div>
+    <button class="btn" id="certBtn" style="padding:0 14px">Ver</button>
+  </div>
+
+<style>
+.path{position:relative;margin:26px 0 10px;padding-left:6px}
+.path::before{content:"";position:absolute;left:38px;top:30px;bottom:30px;border-left:4px dashed var(--line)}
+.unit{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px 10px 0;margin-bottom:12px;background:none;box-shadow:none;font-weight:700}
+.unit .bub{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--card);box-shadow:0 5px 0 var(--line);position:relative;z-index:1;border:4px solid var(--line)}
+.unit.cur .bub{border-color:var(--vio);box-shadow:0 5px 0 var(--vio2)}
+.unit.ok .bub{border-color:var(--mint);background:var(--okbg)}
+.unit.lock{opacity:.55}
+.unit .nm{display:block;font-size:19px;font-weight:900}
+.unit .es{display:block;font-size:14px;color:var(--soft)}
+.unit .pb{height:8px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden;max-width:240px}
+.unit .pb i{display:block;height:100%;background:var(--mint)}
+.unit .tag{font-size:13px;color:var(--soft);white-space:nowrap}
+.stamp{position:absolute;right:-6px;bottom:-4px;font-size:20px}
+.h3{font-size:20px;margin:26px 0 10px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.badge{padding:12px 8px;text-align:center;font-size:13px;font-weight:700}
+.badge .b{font-size:32px;display:block}
+.badge.off{opacity:.35;filter:grayscale(1)}
+.next{padding:16px 18px;margin-top:10px}
+.next li{margin:6px 0}
+</style>
+  <h2 class="h3">Tu camino</h2>
+  <div class="path" id="path"></div>
+  <h2 class="h3">Logros</h2>
+  <div class="badges" id="badges"></div>
+  <div style="height:30px"></div>
+</main>
+
+<style>
+.uhead{padding:20px 0 6px;display:flex;gap:14px;align-items:center}
+.uhead .bub{font-size:46px}
+.uhead h1{font-size:32px}
+.lessons{display:grid;gap:12px;margin-top:14px}
+.les{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px;width:100%}
+.les .i{font-size:30px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--bg)}
+.les b{display:block;font-size:18px}
+.les span{font-size:14px;color:var(--soft);font-weight:600}
+.les .st{font-size:22px}
+.les:disabled{opacity:.5}
+.back{color:var(--soft);padding:0 6px;min-height:44px;margin-top:10px}
+</style>
+<main class="wrap" id="vUnit" hidden>
+  <button class="back" data-go="home">← Volver al camino</button>
+  <div class="uhead"><span class="bub" id="uIc"></span><div><h1 id="uName"></h1><p class="muted" style="margin:4px 0 0" id="uEs"></p></div></div>
+  <div class="lessons" id="lessons"></div>
+</main>
+
+<style>
+.run{min-height:calc(100vh - 58px);display:flex;flex-direction:column;padding-bottom:150px}
+.rbar{display:flex;align-items:center;gap:12px;padding:14px 0}
+.rbar .x{font-size:22px;min-width:44px;color:var(--soft)}
+.prog{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:9px;transition:width .3s}
+.q{font-size:clamp(22px,5.5vw,28px);font-weight:900;margin:8px 0 4px;line-height:1.2}
+.qs{color:var(--soft);font-size:16px;margin:0 0 14px}
+.hero{padding:22px 18px;text-align:center}
+.hero .e{font-size:clamp(72px,20vw,110px);line-height:1.1}
+.hero .en{font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.1;margin-top:6px}
+.hero .es2{color:var(--soft);font-size:18px;margin-top:4px}
+.spk{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#1f1838;padding:0 18px;box-shadow:0 4px 0 #d9a21b;margin:12px 4px 0}
+.spk.s{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);box-shadow:0 4px 0 var(--line);border:3px solid var(--line);text-align:left;padding:12px 16px;font-size:18px;font-weight:700;min-height:56px}
+.opt.sel{border-color:var(--vio);background:light-dark(#ece7ff,#2e2760)}
+.opt.ok{border-color:var(--mint);background:var(--okbg)}
+.opt.no{border-color:var(--coral);background:var(--nobg)}
+.ans{min-height:64px;border-bottom:3px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;align-items:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+.tok{background:var(--card);border:3px solid var(--line);box-shadow:0 3px 0 var(--line);padding:0 14px;min-height:46px;font-size:18px;font-weight:700}
+.tok:disabled{opacity:.2;box-shadow:none}
+.inp{width:100%;font-size:20px;padding:14px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-weight:700}
+.notes{padding:18px 20px}
+.notes li{margin:8px 0}
+.notes .ex{border-top:2px dashed var(--line);margin-top:14px;padding-top:10px}
+.exl{display:flex;gap:10px;align-items:center;margin:8px 0;width:100%;text-align:left;font-weight:600;min-height:44px;padding:4px 0}
+.story p{margin:0}
+.sline{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:14px;font-weight:700;font-size:18px;line-height:1.4;min-height:44px}
+.sline:active,.sline.on{background:light-dark(#ece7ff,#2e2760)}
+.sline small{display:block;font-weight:600;color:var(--soft);font-size:15px}
+.mic{width:110px;height:110px;border-radius:50%;font-size:46px;background:var(--coral);color:#fff;box-shadow:0 6px 0 #d63a52;margin:18px auto 6px;display:grid;place-items:center}
+.mic.rec{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:2px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.foot.ok{background:var(--okbg);border-color:var(--mint)}
+.foot.no{background:var(--nobg);border-color:var(--coral)}
+.fb{font-weight:900;font-size:20px;margin-bottom:2px}
+.fb2{font-size:16px;margin-bottom:10px}
+.foot.ok .fb{color:var(--mint)}.foot.no .fb{color:var(--coral)}
+.skip{color:var(--soft);min-height:44px;margin-top:6px;width:100%}
+</style>
+<main class="wrap run" id="vRun" hidden>
+  <div class="rbar"><button class="x" id="quitBtn" aria-label="Salir">✕</button><div class="prog"><i id="rProg"></i></div><span class="muted" id="rCount" style="font-weight:800"></span></div>
+  <div id="stage"></div>
+</main>
+<div class="foot" id="foot" hidden><div class="wrap"><div id="fbBox"></div><button class="btn full" id="footBtn">Comprobar</button></div></div>
+
+<style>
+.done{text-align:center;padding:34px 0}
+.done .big{font-size:96px;line-height:1.1}
+.done h1{font-size:clamp(30px,8vw,42px);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.stats div{padding:14px 6px}
+.stats b{display:block;font-size:26px}
+.stats span{font-size:13px;color:var(--soft);font-weight:700}
+.cert{padding:28px 22px;text-align:center;border:6px double var(--vio);background:var(--card);border-radius:22px;margin-top:18px}
+.cert .nm{font-size:clamp(30px,8vw,44px);font-weight:900;color:var(--vio);margin:10px 0}
+</style>
+<main class="wrap" id="vDone" hidden></main>
+
+<style>
+.set{padding:18px;margin-top:14px}
+.set h2{font-size:20px;margin-bottom:10px}
+.set label{display:block;font-weight:700;margin:10px 0 6px}
+.set textarea{width:100%;min-height:90px;border-radius:14px;border:3px solid var(--line);background:var(--bg);padding:10px;font-size:14px;font-family:ui-monospace,monospace}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;background:var(--bg);border:3px solid var(--line)}
+.seg button.on{border-color:var(--vio);background:light-dark(#ece7ff,#2e2760)}
+.msg{font-weight:700;margin-top:8px;min-height:1.5em}
+</style>
+<main class="wrap" id="vSet" hidden>
+  <button class="back" data-go="home">← Volver</button>
+  <section class="card set"><h2>Tu nombre</h2>
+    <div class="row"><input class="inp" id="nameIn" maxlength="20" placeholder="Escribe tu nombre" style="font-size:16px"><button class="btn" id="nameSave" style="flex:0 0 auto">Guardar</button></div></section>
+  <section class="card set"><h2>Velocidad de la voz</h2>
+    <div class="seg" id="speedSeg"><button data-r=".65">🐢 Lenta</button><button data-r=".85">🙂 Normal</button><button data-r="1">🐇 Rápida</button></div>
+    <button class="btn ghost full" style="margin-top:12px" id="testVoice">🔊 Probar voz</button></section>
+  <section class="card set"><h2>Pasar el progreso a otro teléfono</h2>
+    <p class="muted" style="margin:0 0 8px;font-size:15px">El progreso se guarda en este teléfono. Copia este código y pégalo en el otro.</p>
+    <textarea id="expTxt" readonly aria-label="Código de progreso"></textarea>
+    <button class="btn ghost full" id="copyBtn" style="margin-top:8px">📋 Copiar código</button>
+    <label for="impTxt">Pegar un código</label>
+    <textarea id="impTxt" placeholder="Pega aquí el código"></textarea>
+    <button class="btn full" id="impBtn" style="margin-top:8px">Cargar progreso</button>
+    <div class="msg" id="impMsg" role="status"></div></section>
+  <section class="card set"><h2>Para papá o mamá</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:15px">Normalmente cada unidad se abre al aprobar el examen de la anterior.</p>
+    <button class="btn ghost full" id="unlockBtn">🔓 Abrir todas las unidades</button>
+    <button class="btn ghost full" id="resetBtn" style="margin-top:10px;color:var(--coral)">Borrar todo el progreso</button>
+    <div class="msg" id="setMsg" role="status"></div></section>
+  <div style="height:30px"></div>
+</main>
+
+<div id="toast" role="status" style="position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

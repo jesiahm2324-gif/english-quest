@@ -25,6 +25,12 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const doneOf = id => S.done[id] || [];
 const unitOpen = i => S.unlockAll || i === 0 || doneOf(U[i - 1].id).includes('exam');
 const allDone = () => U.every(u => doneOf(u.id).includes('exam'));
+const LV = {1:{name:'Nivel 1 · Básico (A1–A2)', cert:'12 unidades de inglés básico (A1–A2): vocabulario, gramática, lectura, comprensión auditiva y pronunciación.'},
+            2:{name:'Nivel 2 · Intermedio (B1)', cert:'8 unidades de inglés intermedio (B1): presente perfecto, pasado continuo, modales, condicionales, used to, oraciones con who / which y phrasal verbs.'}};
+const lvlOf = u => u.lvl || 1;
+const levelUnits = n => U.filter(u => lvlOf(u) === n);
+const levelDone = n => levelUnits(n).every(u => doneOf(u.id).includes('exam'));
+const isLastOfLevel = u => { const l = levelUnits(lvlOf(u)); return l[l.length - 1] === u; };
 const addXp = n => {
   const t = today();
   if (S.last !== t) { S.streak = S.last === yesterday() ? S.streak + 1 : 1; S.last = t; }
@@ -87,7 +93,8 @@ const BADGES = [
   ['☄️', '7 días seguidos', () => S.streak >= 7],
   ['🥉', '3 unidades', () => U.filter(u => doneOf(u.id).includes('exam')).length >= 3],
   ['🥈', '6 unidades', () => U.filter(u => doneOf(u.id).includes('exam')).length >= 6],
-  ['🥇', 'Nivel 1 completo', allDone],
+  ['🥇', 'Nivel 1 completo', () => levelDone(1)],
+  ['🏆', 'Nivel 2 completo', () => levelDone(2)],
   ['💯', 'Examen perfecto', () => S.perfect > 0],
   ['⚡', '500 puntos', () => S.xp >= 500],
   ['🔁', '10 repasos', () => S.reviews >= 10]
@@ -102,15 +109,19 @@ const home = () => {
   $('#goalTxt').textContent = `${Math.min(todayXp, GOAL)}/${GOAL}`;
   const curIdx = U.findIndex((u, i) => unitOpen(i) && !doneOf(u.id).includes('exam'));
   $('#path').innerHTML = U.map((u, i) => {
+    const head = i === 0 || lvlOf(U[i - 1]) !== lvlOf(u) ? `<div style="position:relative;z-index:1;margin:${i ? '26px' : '0'} 0 14px;padding:10px 16px;border-radius:14px;background:${lvlOf(u) === 1 ? 'var(--vio)' : 'var(--coral)'};color:#fff;font-weight:900;font-size:17px">${esc(LV[lvlOf(u)].name)}</div>` : '';
     const d = doneOf(u.id).length, open = unitOpen(i), ok = doneOf(u.id).includes('exam');
     const cls = ok ? 'ok' : !open ? 'lock' : i === curIdx ? 'cur' : '';
-    return `<button class="unit ${cls}" data-u="${i}" ${open ? '' : 'aria-disabled="true"'}>
+    return head + `<button class="unit ${cls}" data-u="${i}" ${open ? '' : 'aria-disabled="true"'}>
       <span class="bub">${u.ic}${ok ? '<span class="stamp">✅</span>' : ''}</span>
       <span><span class="nm">${i + 1}. ${esc(u.t)}</span><span class="es">${esc(u.es)}</span><span class="pb"><i style="width:${d / 5 * 100}%"></i></span></span>
       <span class="tag">${ok ? 'Aprobada' : open ? `${d}/5` : '🔒'}</span></button>`;
   }).join('');
   $('#badges').innerHTML = BADGES.map(([b, n, f]) => `<div class="card badge ${f() ? '' : 'off'}"><span class="b">${b}</span>${esc(n)}</div>`).join('');
-  $('#doneBox').hidden = !allDone();
+  const topLvl = levelDone(2) ? 2 : levelDone(1) ? 1 : 0;
+  $('#doneBox').hidden = !topLvl;
+  if (topLvl) $('#doneBox div').innerHTML = topLvl === 2 ? '<b>¡Nivel 2 completado!</b>Mira tu certificado y sigue con el Modo desafío.' : `<b>¡Nivel 1 completado!</b>${levelDone(2) ? '' : 'Ya se abrió el Nivel 2. Mira tu certificado.'}`;
+  $('#certBtn').dataset.lv = topLvl || 1;
   $('#contBtn').textContent = allDone() ? '🔥 Modo desafío' : '▶ Continuar';
   installUI();
   show('vHome');
@@ -121,8 +132,8 @@ const openUnit = i => {
   $('#uIc').textContent = u.ic; $('#uName').textContent = `${i + 1}. ${u.t}`; $('#uEs').textContent = u.es;
   const four = LESSONS.slice(0, 4).every(l => d.includes(l.k));
   $('#lessons').innerHTML = LESSONS.map(l => {
-    const lock = l.k === 'exam' && !four && !d.includes('exam');
-    return `<button class="card les" data-l="${l.k}" ${lock ? 'disabled' : ''}><span class="i">${l.ic}</span><span><b>${l.t}</b><span>${lock ? 'Termina las 4 lecciones para abrirlo' : l.d}</span></span><span class="st">${d.includes(l.k) ? '✅' : lock ? '🔒' : '›'}</span></button>`;
+    const skip = l.k === 'exam' && !four && !d.includes('exam');
+    return `<button class="card les" data-l="${l.k}"><span class="i">${skip ? '⚡' : l.ic}</span><span><b>${skip ? 'Saltar con el examen' : l.t}</b><span>${skip ? '¿Ya lo sabes? Saca 10 de 12 y pasa a la siguiente unidad' : l.d}</span></span><span class="st">${d.includes(l.k) ? '✅' : '›'}</span></button>`;
   }).join('');
   show('vUnit');
 };
@@ -142,6 +153,7 @@ const phraseQ = (p, kind) => {
   const pool = phrasePool(p.u);
   if (kind === 'en2es') return {type:'choice', say:p.en, prompt:`¿Qué significa?<br><span style="color:var(--vio)">${esc(p.en)}</span>`, opts:shuffle([p.es, ...distract(p, pool, 'es', 2)]), ans:p.es, key:p.key, out:p.en};
   if (kind === 'listen') return {type:'choice', say:p.en, prompt:'Escucha. ¿Qué frase dijo?', opts:shuffle([p.en, ...distract(p, pool, 'en', 2)]), ans:p.en, key:p.key, out:p.en};
+  if (kind === 'dict') return {type:'write', say:p.en, prompt:'Escucha y escribe la frase en inglés', ans:p.en, key:p.key, out:p.en, dict:true};
   if (kind === 'speak' && SR && !micBroken) return {type:'speak', en:p.en, es:p.es, key:p.key};
   return {type:'build', en:p.en, es:p.es, key:p.key, out:p.en};
 };
@@ -154,19 +166,21 @@ const build = (u, k) => {
   if (k === 'vocab') {
     const cards = W.map(w => ({type:'card', w}));
     const qs = shuffle(W).map((w, i) => wordQ(w, KINDS[i % 3]));
-    const wr = pick(W.filter(w => w.en.length < 14), 4).map(w => wordQ(w, 'write'));
+    const wr = pick(W.filter(w => w.en.length < 14), lvlOf(u) > 1 ? 6 : 4).map(w => wordQ(w, 'write'));
     return [...cards.slice(0, 5), ...qs.slice(0, 5), ...cards.slice(5), ...qs.slice(5), ...wr];
   }
   if (k === 'phrases') {
     const cards = P.map(p => ({type:'card', p}));
-    return [...cards, ...shuffle(P).map(p => phraseQ(p, 'build')), ...pick(P, 2).map(p => phraseQ(p, 'en2es')), ...pick(P, 2).map(p => phraseQ(p, 'speak'))];
+    const extra = lvlOf(u) > 1 ? pick(P, 3).map(p => phraseQ(p, 'dict')) : pick(P, 2).map(p => phraseQ(p, 'en2es'));
+    return [...cards, ...shuffle(P).map(p => phraseQ(p, 'build')), ...extra, ...pick(P, 2).map(p => phraseQ(p, 'speak'))];
   }
-  if (k === 'grammar') return [{type:'notes', g:G}, ...shuffle(G.drills).map(drillQ), ...G.ex.slice(0, 2).map(e => ({type:'build', en:e[0], es:e[1], out:e[0]}))];
+  if (k === 'grammar') return [{type:'notes', g:G}, ...shuffle(G.drills).map(drillQ), ...G.ex.slice(0, lvlOf(u) > 1 ? 3 : 2).map(e => ({type:'build', en:e[0], es:e[1], out:e[0]}))];
   if (k === 'story') return [{type:'read', s:u.story}, ...u.story.qs.map(storyQ), phraseQ({...pick(u.story.text.map(t => ({en:t[0], es:t[1], u})), 1)[0]}, 'build')];
   /* examen: 12 preguntas */
+  const hard = lvlOf(u) > 1;
   return shuffle([
-    ...pick(W, 4).map((w, i) => wordQ(w, ['es2en', 'en2es', 'listen', 'write'][i])),
-    ...pick(P, 3).map((p, i) => phraseQ(p, i ? 'en2es' : 'build')),
+    ...pick(W, hard ? 3 : 4).map((w, i) => wordQ(w, (hard ? ['write', 'es2en', 'listen'] : ['es2en', 'en2es', 'listen', 'write'])[i])),
+    ...pick(P, hard ? 4 : 3).map((p, i) => phraseQ(p, (hard ? ['build', 'dict', 'en2es', 'build'] : ['build', 'en2es', 'en2es'])[i])),
     ...pick(G.drills, 3).map(drillQ),
     ...pick(u.story.qs, 2).map(storyQ)
   ]);
@@ -252,11 +266,11 @@ function stChoice(s) {
   });
 }
 function stWrite(s) {
-  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : 'Escribe la palabra'}</p>${s.big ? `<div style="font-size:72px;text-align:center">${s.big}</div>` : ''}
-    <h2 class="q">${s.prompt}</h2><div style="margin:4px 0 14px"><button class="spk s" id="hint">💡 Pista</button></div>
+  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : s.dict ? 'Dictado' : 'Escribe la palabra'}</p>${s.big ? `<div style="font-size:72px;text-align:center">${s.big}</div>` : ''}
+    <h2 class="q">${s.prompt}</h2><div style="margin:4px 0 14px">${s.dict ? sayBtns(s.ans) : ''}<button class="spk s" id="hint">💡 Pista</button></div>
     <input class="inp" id="wIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…" aria-label="Respuesta">`;
   const inp = $('#wIn'); setTimeout(() => inp.focus(), 50);
-  $('#hint').onclick = () => { speak(s.ans); toast(`Empieza con “${s.ans.slice(0, 2)}…” y tiene ${s.ans.replace(/ /g, '').length} letras`); };
+  $('#hint').onclick = () => { if (s.dict) { speak(s.ans, true); toast(`Tiene ${s.ans.split(' ').length} palabras y empieza con “${s.ans.split(' ')[0]}”`); return; } speak(s.ans); toast(`Empieza con “${s.ans.slice(0, 2)}…” y tiene ${s.ans.replace(/ /g, '').length} letras`); };
   const check = () => { if (!inp.value.trim() || R.answered) return; inp.disabled = true; grade(norm(inp.value) === norm(s.ans), s, s.ans); };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (R.answered) next(); else check(); } });
   setFoot('Comprobar', check);
@@ -320,31 +334,32 @@ const finish = () => {
     const pass = R.right >= 10;
     if (pass) {
       xp = 30; big = '🏅'; title = '¡Examen aprobado!';
-      const d = doneOf(meta.u.id); if (!d.includes('exam')) { d.push('exam'); S.done[meta.u.id] = d; }
+      const d = doneOf(meta.u.id); LESSONS.forEach(l => { if (!d.includes(l.k)) d.push(l.k); }); S.done[meta.u.id] = d;
       if (R.right === 12) S.perfect++;
       const ni = U.indexOf(meta.u) + 1;
-      extra = ni < U.length ? `<p class="muted">Se abrió la unidad ${ni + 1}: <b>${esc(U[ni].t)}</b> ${U[ni].ic}</p>` : '';
+      extra = ni < U.length ? `<p class="muted">Se abrió la unidad ${ni + 1}: <b>${esc(U[ni].t)}</b> ${U[ni].ic}${lvlOf(U[ni]) !== lvlOf(meta.u) ? ` · ¡Empieza el ${esc(LV[lvlOf(U[ni])].name)}!` : ''}</p>` : '';
     } else { xp = 5; big = '💪'; title = '¡Casi lo logras!'; extra = `<p class="muted">Necesitas 10 de 12. Repasa las lecciones y vuelve a intentarlo.</p>`; }
   } else {
     xp = 10 + (R.wrong === 0 ? 5 : 0);
     const d = doneOf(meta.u.id); if (!d.includes(meta.k)) { d.push(meta.k); S.done[meta.u.id] = d; }
   }
   addXp(xp); save(); sndWin();
-  const final = meta.k === 'exam' && U.indexOf(meta.u) === U.length - 1 && R.right >= 10;
-  $('#vDone').innerHTML = `<div class="done"><div class="big">${final ? '🏆' : big}</div><h1>${final ? '¡Terminaste el Nivel 1!' : title}</h1>${extra}
+  const final = meta.k === 'exam' && isLastOfLevel(meta.u) && R.right >= 10;
+  const flv = final ? lvlOf(meta.u) : 0;
+  $('#vDone').innerHTML = `<div class="done"><div class="big">${final ? '🏆' : big}</div><h1>${final ? `¡Terminaste el Nivel ${flv}!` : title}</h1>${extra}
     <div class="stats"><div class="card"><b>+${xp}</b><span>puntos</span></div><div class="card"><b>${meta.k === 'exam' ? `${R.right}/12` : Math.round(pct * 100) + '%'}</b><span>${meta.k === 'exam' ? 'correctas' : 'a la primera'}</span></div><div class="card"><b>🔥 ${S.streak}</b><span>días seguidos</span></div></div>
     ${final ? '<button class="btn sun full" id="toCert">🎓 Ver mi certificado</button><div style="height:10px"></div>' : ''}
     <button class="btn full" id="doneBtn">${meta.u ? 'Seguir con la unidad' : 'Volver al inicio'}</button></div>`;
   show('vDone');
   $('#doneBtn').onclick = () => meta.u ? openUnit(U.indexOf(meta.u)) : home();
-  if (final) $('#toCert').onclick = cert;
-  speak(final ? 'Congratulations! You finished level one!' : R.wrong === 0 ? 'Perfect!' : 'Great job!');
+  if (final) $('#toCert').onclick = () => cert(flv);
+  speak(final ? `Congratulations! You finished level ${flv}!` : R.wrong === 0 ? 'Perfect!' : 'Great job!');
 };
-const cert = () => {
+const cert = (lv = 1) => {
   const d = new Date().toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'});
   $('#vDone').innerHTML = `<button class="back" data-go="home">← Volver</button>
     <div class="cert"><div style="font-size:52px">🎓</div><div class="muted" style="font-weight:800">Certificado de English Quest</div><div class="nm">${esc(S.name || 'Mi nombre')}</div>
-    <p style="margin:0">completó el <b>Nivel 1</b>: 12 unidades de inglés básico (A1–A2): vocabulario, gramática, lectura, comprensión auditiva y pronunciación.</p>
+    <p style="margin:0">completó el <b>Nivel ${lv}</b>: ${esc(LV[lv].cert)}</p>
     <p class="muted" style="margin:14px 0 0">${esc(d)} · ⚡ ${S.xp} puntos</p></div>
     <p class="muted" style="text-align:center;font-size:14px">Toma una captura de pantalla para guardarlo.</p>
     <div class="card next"><h2 style="font-size:20px">¿Qué sigue?</h2><ul style="padding-left:20px;margin:8px 0 0">
@@ -352,7 +367,7 @@ const cert = () => {
       <li><b>Repaso diario</b> para no olvidar y mantener tu racha 🔥.</li>
       <li>Mira una serie o película que ya conoces <b>en inglés con subtítulos en inglés</b>.</li>
       <li>Escribe 3 oraciones al día sobre tu día usando el pasado y el futuro.</li>
-      <li>Muy pronto: <b>Nivel 2</b> con más unidades.</li></ul>
+      <li>${lv === 1 ? 'Sigue con el <b>Nivel 2 (B1)</b>: ya está abierto en tu camino.' : 'Muy pronto: <b>Nivel 3</b> con más unidades.'}</li></ul>
       <button class="btn sun full" style="margin-top:12px" id="chal">🔥 Empezar Modo desafío</button></div>`;
   show('vDone'); $('#chal').onclick = challenge;
 };
@@ -415,7 +430,7 @@ $('#contBtn').onclick = () => {
   const i = U.findIndex((u, k) => unitOpen(k) && !doneOf(u.id).includes('exam'));
   openUnit(i < 0 ? 0 : i);
 };
-$('#certBtn').onclick = cert;
+$('#certBtn').onclick = () => cert(+$('#certBtn').dataset.lv || 1);
 window.__eq = {get R() { return R; }};
 home();
 }

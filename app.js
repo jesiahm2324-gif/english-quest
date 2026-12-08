@@ -87,6 +87,52 @@ const VIEWS = ['vHome', 'vUnit', 'vRun', 'vDone', 'vSet'];
 const show = v => { VIEWS.forEach(id => $('#' + id).hidden = id !== v); $('#foot').hidden = v !== 'vRun'; window.scrollTo(0, 0); };
 let curUnit = 0;
 
+
+/* ---------- invitación (solo quien tenga un código firmado por el administrador) ---------- */
+const PUBK = null; /* llave pública del administrador; mientras sea null la app no pide invitación */
+const LSg = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+function devId() { let d = LSg('eq_dev'); if (!d || !/^[A-Z0-9]{8}$/.test(d)) { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8)); d = [...r].map(x => A[x % A.length]).join(''); LSg('eq_dev', d); } return d; }
+const devFmt = d => d.slice(0, 4) + '-' + d.slice(4);
+const seenDay = () => { const t = today(), s = LSg('eq_seen') || ''; if (s > t) return s; LSg('eq_seen', t); return t; };
+let LIC = null;
+async function licCheck(code) {
+  try {
+    code = String(code || '').replace(/\s+/g, ''); const [p, sg] = code.split('.'); if (!p || !sg) return {st:'bad'};
+    const key = await crypto.subtle.importKey('jwk', PUBK, {name:'ECDSA', namedCurve:'P-256'}, false, ['verify']);
+    if (!await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, key, unb64u(sg), new TextEncoder().encode(p))) return {st:'bad'};
+    const d = JSON.parse(new TextDecoder().decode(unb64u(p)));
+    if (d.a !== 'eq') return {st:'bad'};
+    if (d.d !== devId()) return {st:'dev', name:d.n};
+    if (d.e && seenDay() > d.e) return {st:'exp', name:d.n, exp:d.e};
+    return {st:'ok', name:d.n, exp:d.e || ''};
+  } catch (e) { return {st:'bad'}; }
+}
+function gate(st, info) {
+  let g = document.getElementById('gate');
+  if (!g) { g = document.createElement('div'); g.id = 'gate'; g.style.cssText = 'position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 0 30px'; document.body.appendChild(g); }
+  const d = devFmt(devId());
+  const msg = {bad:'Ese código no es válido. Revisa que esté completo.', dev:`Esa invitación es de otro teléfono${info && info.name ? ' (' + esc(info.name) + ')' : ''}. Pide una para este teléfono.`, exp:`Tu invitación venció${info && info.exp ? ' el ' + esc(info.exp) : ''}. Pide una nueva.`}[st] || '';
+  g.innerHTML = `<div class="wrap" style="text-align:center">
+    <img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:24px;margin:10px auto 6px;display:block">
+    <h1 style="font-size:30px">English Quest es solo por invitación</h1>
+    <p class="muted" style="margin:10px 0 16px">Pídele tu invitación a Jairo. Envíale el código de este teléfono:</p>
+    <div class="card" style="padding:16px;font-size:30px;font-weight:900;letter-spacing:3px;color:var(--vio)">${d}</div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="gCp">📋 Copiar</button><button class="btn" id="gWa">📲 WhatsApp</button></div>
+    <label for="gIn" style="display:block;text-align:left;font-weight:800;margin:22px 0 6px">Cuando te llegue la invitación, pégala aquí:</label>
+    <textarea id="gIn" class="inp" style="min-height:96px;font-size:14px;font-family:ui-monospace,monospace" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Pega tu código de invitación"></textarea>
+    <button class="btn sun full" id="gGo" style="margin-top:12px">Activar</button>
+    <p id="gMsg" role="status" style="color:var(--coral);font-weight:800;min-height:1.5em;margin-top:10px">${msg}</p></div>`;
+  $('#gCp').onclick = async () => { try { await navigator.clipboard.writeText(d); toast('Código copiado 📋'); } catch (e) { toast(d); } };
+  $('#gWa').onclick = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent('Hola Jairo 👋 Quiero usar English Quest. El código de mi teléfono es: ' + d); };
+  $('#gGo').onclick = async () => {
+    const v = $('#gIn').value.trim(); if (!v) return;
+    const r = await licCheck(v);
+    if (r.st === 'ok') { LSg('eq_lic', v); LIC = r; g.remove(); if (!S.name) { S.name = r.name; save(); } home(); toast(`¡Bienvenida, ${r.name}! 🎉`); speak('Welcome to English Quest!'); }
+    else gate(r.st, r);
+  };
+}
+
 /* ---------- inicio ---------- */
 const BADGES = [
   ['🌱', 'Primera lección', () => Object.values(S.done).some(a => a.length)],
@@ -460,6 +506,7 @@ const settings = () => {
   document.querySelectorAll('#speedSeg button').forEach(b => b.classList.toggle('on', +b.dataset.r === S.rate));
   try { $('#expTxt').value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) { $('#expTxt').value = ''; }
   $('#impMsg').textContent = ''; $('#setMsg').textContent = '';
+  if (PUBK && LIC && LIC.st === 'ok' && !$('#licInfo')) $('#vSet .back').insertAdjacentHTML('afterend', `<section class="card set" id="licInfo"><h2>Tu invitación</h2><p style="margin:0">Invitación de <b>${esc(LIC.name)}</b>${LIC.exp ? ` · vence el ${esc(LIC.exp)}` : ' · no vence'}</p><p class="muted" style="margin:6px 0 0;font-size:15px">Código de este teléfono: <b>${devFmt(devId())}</b>. En otro teléfono necesitas una invitación nueva.</p></section>`);
   let n = 0; try { pickVoice(); n = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).length; } catch (e) {}
   $('#voiceInfo').textContent = voice ? `Voz: ${voice.name}` : n ? '' : 'No encontré voces en inglés en este teléfono todavía.';
   $('#unlockBtn').textContent = S.unlockAll ? '🔒 Volver a bloquear unidades' : '🔓 Abrir todas las unidades';
@@ -499,5 +546,8 @@ $('#contBtn').onclick = () => {
 };
 $('#certBtn').onclick = () => cert(+$('#certBtn').dataset.lv || 1);
 window.__eq = {get R() { return R; }};
-home();
+(async () => {
+  if (PUBK) { const c = LSg('eq_lic'); LIC = c ? await licCheck(c) : {st:'none'}; if (LIC.st !== 'ok') { gate(LIC.st === 'none' ? '' : LIC.st, LIC); return; } }
+  home();
+})();
 }

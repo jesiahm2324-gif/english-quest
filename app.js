@@ -89,7 +89,7 @@ let curUnit = 0;
 
 
 /* ---------- invitación (solo quien tenga un código firmado por el administrador) ---------- */
-const PUBK = null; /* llave pública del administrador; mientras sea null la app no pide invitación */
+const PUBK = {"kty":"EC","crv":"P-256","x":"zxaPqk5KlnTE1iKxyTuXYgpxuOxNSK03va8qDHZfGGQ","y":"E_QdsiOE4LylekPLOIRxO8OrLffIqVg4vtiBF6Czl3g"}; /* llave pública del administrador (Jairo) */
 const LSg = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
 const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 function devId() { let d = LSg('eq_dev'); if (!d || !/^[A-Z0-9]{8}$/.test(d)) { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8)); d = [...r].map(x => A[x % A.length]).join(''); LSg('eq_dev', d); } return d; }

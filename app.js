@@ -13,7 +13,8 @@ const LESSONS = [
   {k:'phrases', ic:'💬', t:'Frases útiles', d:'Para hablar de verdad'},
   {k:'grammar', ic:'🧩', t:'Gramática', d:'Cómo se arma el inglés'},
   {k:'story', ic:'📚', t:'Historia', d:'Lee y escucha'},
-  {k:'exam', ic:'🏁', t:'Examen', d:'Aprueba con 10 de 12 para seguir'}
+  {k:'chat', ic:'🗨️', t:'Conversación', d:'Responde como en un chat real'},
+  {k:'exam', ic:'🏁', t:'Examen', d:'Aprueba con 12 de 15 para seguir'}
 ];
 
 /* ---------- estado guardado ---------- */
@@ -114,8 +115,8 @@ const home = () => {
     const cls = ok ? 'ok' : !open ? 'lock' : i === curIdx ? 'cur' : '';
     return head + `<button class="unit ${cls}" data-u="${i}" ${open ? '' : 'aria-disabled="true"'}>
       <span class="bub">${u.ic}${ok ? '<span class="stamp">✅</span>' : ''}</span>
-      <span><span class="nm">${i + 1}. ${esc(u.t)}</span><span class="es">${esc(u.es)}</span><span class="pb"><i style="width:${d / 5 * 100}%"></i></span></span>
-      <span class="tag">${ok ? 'Aprobada' : open ? `${d}/5` : '🔒'}</span></button>`;
+      <span><span class="nm">${i + 1}. ${esc(u.t)}</span><span class="es">${esc(u.es)}</span><span class="pb"><i style="width:${ok ? 100 : Math.round(d / LESSONS.length * 100)}%"></i></span></span>
+      <span class="tag">${ok ? 'Aprobada' : open ? `${d}/${LESSONS.length}` : '🔒'}</span></button>`;
   }).join('');
   $('#badges').innerHTML = BADGES.map(([b, n, f]) => `<div class="card badge ${f() ? '' : 'off'}"><span class="b">${b}</span>${esc(n)}</div>`).join('');
   const topLvl = levelDone(2) ? 2 : levelDone(1) ? 1 : 0;
@@ -130,10 +131,10 @@ const openUnit = i => {
   if (!unitOpen(i)) { toast('Aprueba el examen anterior para abrirla 🔒'); return; }
   curUnit = i; const u = U[i], d = doneOf(u.id);
   $('#uIc').textContent = u.ic; $('#uName').textContent = `${i + 1}. ${u.t}`; $('#uEs').textContent = u.es;
-  const four = LESSONS.slice(0, 4).every(l => d.includes(l.k));
+  const four = LESSONS.filter(l => l.k !== 'exam').every(l => d.includes(l.k));
   $('#lessons').innerHTML = LESSONS.map(l => {
     const skip = l.k === 'exam' && !four && !d.includes('exam');
-    return `<button class="card les" data-l="${l.k}"><span class="i">${skip ? '⚡' : l.ic}</span><span><b>${skip ? 'Saltar con el examen' : l.t}</b><span>${skip ? '¿Ya lo sabes? Saca 10 de 12 y pasa a la siguiente unidad' : l.d}</span></span><span class="st">${d.includes(l.k) ? '✅' : '›'}</span></button>`;
+    return `<button class="card les" data-l="${l.k}"><span class="i">${skip ? '⚡' : l.ic}</span><span><b>${skip ? 'Saltar con el examen' : l.t}</b><span>${skip ? '¿Ya lo sabes? Saca 12 de 15 y pasa a la siguiente unidad' : l.d}</span></span><span class="st">${d.includes(l.k) ? '✅' : '›'}</span></button>`;
   }).join('');
   show('vUnit');
 };
@@ -142,47 +143,66 @@ const openUnit = i => {
 const wordPool = u => u.words.map((w, i) => ({en:w[0], es:w[1], e:w[2], key:`w:${u.id}:${i}`, u}));
 const phrasePool = u => u.phrases.map((p, i) => ({en:p[0], es:p[1], key:`p:${u.id}:${i}`, u}));
 const distract = (w, pool, field, n = 3) => pick(pool.filter(x => x[field] !== w[field] && x.es !== w.es && x.en !== w.en), n).map(x => x[field]);
+/* elige n elementos variando cada vez y repitiendo más lo que cuesta */
+const pickSmart = (arr, n) => { const out = []; const wt = arr.flatMap(x => Array(1 + 2 * Math.min(3, S.mist[x.key] || 0)).fill(x)); for (const x of shuffle(wt)) { if (!out.includes(x)) out.push(x); if (out.length >= n) break; } return out; };
+/* comparar respuestas escritas aceptando contracciones: I'm = I am, don't = do not… */
+const EXP = [[/\bi'm\b/g, 'i am'], [/\b(you|we|they)'re\b/g, '$1 are'], [/\b(he|she|it|what|that|there|who|where)'s\b/g, '$1 is'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bwon't\b/g, 'will not'], [/\b(\w+)n't\b/g, '$1 not'], [/\b(i|you|he|she|it|we|they)'ll\b/g, '$1 will'], [/\b(i|you|we|they)'ve\b/g, '$1 have'], [/\b(i|you|he|she|we|they)'d\b/g, '$1 would'], [/\blet's\b/g, 'let us']];
+const canon = t => { let x = String(t).toLowerCase().replace(/[’‘`´]/g, "'").replace(/-/g, ' '); EXP.forEach(([r, v]) => x = x.replace(r, v)); return norm(x); };
 const wordQ = (w, kind) => {
   const pool = wordPool(w.u);
   if (kind === 'listen') return {type:'choice', say:w.en, prompt:'Escucha y elige la palabra', opts:shuffle([w.en, ...distract(w, pool, 'en')]), ans:w.en, key:w.key, out:w.en};
   if (kind === 'es2en') return {type:'choice', big:w.e, prompt:`¿Cómo se dice <b>“${esc(w.es)}”</b> en inglés?`, opts:shuffle([w.en, ...distract(w, pool, 'en')]), ans:w.en, key:w.key, after:w.en, out:w.en};
   if (kind === 'en2es') return {type:'choice', say:w.en, prompt:`¿Qué significa <b>“${esc(w.en)}”</b>?`, opts:shuffle([w.es, ...distract(w, pool, 'es')]), ans:w.es, key:w.key, out:w.en};
+  if (kind === 'tf') {
+    const truth = Math.random() < .5, other = pick(pool.filter(x => x.es !== w.es && x.en !== w.en), 1)[0] || w, shown = truth ? w : other;
+    return {type:'choice', big:shown.e, tf:true, prompt:`¿Verdadero o falso?<br><span style="color:var(--vio)">“${esc(shown.en)}”</span> significa <b>“${esc(w.es)}”</b>`, opts:['✅ Verdadero', '❌ Falso'], ans:truth ? '✅ Verdadero' : '❌ Falso', key:w.key, after:`“${shown.en}” = ${shown.es}`, out:shown.en};
+  }
   return {type:'write', big:w.e, say:w.en, prompt:`Escribe en inglés: <b>“${esc(w.es)}”</b>`, ans:w.en, key:w.key, out:w.en};
 };
+const matchQ = ws => ({type:'match', pairs:ws.map(w => [w.en, w.es]), keys:ws.map(w => w.key), noRetry:true});
 const phraseQ = (p, kind) => {
   const pool = phrasePool(p.u);
   if (kind === 'en2es') return {type:'choice', say:p.en, prompt:`¿Qué significa?<br><span style="color:var(--vio)">${esc(p.en)}</span>`, opts:shuffle([p.es, ...distract(p, pool, 'es', 2)]), ans:p.es, key:p.key, out:p.en};
   if (kind === 'listen') return {type:'choice', say:p.en, prompt:'Escucha. ¿Qué frase dijo?', opts:shuffle([p.en, ...distract(p, pool, 'en', 2)]), ans:p.en, key:p.key, out:p.en};
   if (kind === 'dict') return {type:'write', say:p.en, prompt:'Escucha y escribe la frase en inglés', ans:p.en, key:p.key, out:p.en, dict:true};
+  if (kind === 'trans') return {type:'write', prompt:`Traduce al inglés:<br><span style="color:var(--vio)">“${esc(p.es)}”</span>`, ans:p.en, key:p.key, out:p.en, trans:true};
   if (kind === 'speak' && SR && !micBroken) return {type:'speak', en:p.en, es:p.es, key:p.key};
   return {type:'build', en:p.en, es:p.es, key:p.key, out:p.en};
 };
-const drillQ = d => ({type:'choice', prompt:'Completa la oración', sentence:d[0], opts:shuffle(d[2]), ans:d[1], get out(){return this.after}, after:d[0].replace('___', d[1]).replace(/\s*\(.*?\)\s*$/, '')});
+const fillOf = d => d[0].replace('___', d[1]).replace(/\s*\(.*?\)\s*$/, '');
+const drillQ = d => ({type:'choice', prompt:'Completa la oración', sentence:d[0], opts:shuffle(d[2]), ans:d[1], after:fillOf(d), out:fillOf(d)});
+const fillQ = d => ({type:'write', fill:true, prompt:'Escribe la palabra que falta (sin opciones)', sentence:d[0], ans:d[1], after:fillOf(d), out:fillOf(d)});
 const storyQ = q => ({type:'choice', say:q[0], prompt:esc(q[0]), opts:shuffle(q[2]), ans:q[1], out:q[1]});
+const chatQs = u => (u.dialog || []).map((t, i) => ({type:'chat', uid:u.id, i, bot:t[0], bes:t[1], ans:t[2], opts:shuffle([t[2], ...t[3]]), out:t[2], key:`c:${u.id}:${i}`}));
 const KINDS = ['listen', 'es2en', 'en2es'];
 
 const build = (u, k) => {
-  const W = wordPool(u), P = phrasePool(u), G = u.grammar;
+  const W = wordPool(u), P = phrasePool(u), G = u.grammar, hard = lvlOf(u) > 1;
   if (k === 'vocab') {
-    const cards = W.map(w => ({type:'card', w}));
-    const qs = shuffle(W).map((w, i) => wordQ(w, KINDS[i % 3]));
-    const wr = pick(W.filter(w => w.en.length < 14), lvlOf(u) > 1 ? 6 : 4).map(w => wordQ(w, 'write'));
-    return [...cards.slice(0, 5), ...qs.slice(0, 5), ...cards.slice(5), ...qs.slice(5), ...wr];
+    const sel = pickSmart(W, 10), a = sel.slice(0, 5), b = sel.slice(5);
+    const q = w => wordQ(w, pick(KINDS, 1)[0]);
+    const wr = pick(sel.filter(w => w.en.length < 14), hard ? 5 : 4).map(w => wordQ(w, 'write'));
+    return [...a.map(w => ({type:'card', w})), ...a.map(q), matchQ(a),
+            ...b.map(w => ({type:'card', w})), ...b.map(q), matchQ(b),
+            ...pick(sel, 2).map(w => wordQ(w, 'tf')), ...wr];
   }
   if (k === 'phrases') {
-    const cards = P.map(p => ({type:'card', p}));
-    const extra = lvlOf(u) > 1 ? pick(P, 3).map(p => phraseQ(p, 'dict')) : pick(P, 2).map(p => phraseQ(p, 'en2es'));
-    return [...cards, ...shuffle(P).map(p => phraseQ(p, 'build')), ...extra, ...pick(P, 2).map(p => phraseQ(p, 'speak'))];
+    const sel = pickSmart(P, 6);
+    return [...sel.map(p => ({type:'card', p})), ...sel.slice(0, 4).map(p => phraseQ(p, 'build')),
+            ...pick(sel, 2).map(p => phraseQ(p, 'trans')), phraseQ(pick(sel, 1)[0], 'en2es'),
+            ...pick(sel, hard ? 2 : 1).map(p => phraseQ(p, 'dict')), ...pick(sel, 2).map(p => phraseQ(p, 'speak'))];
   }
-  if (k === 'grammar') return [{type:'notes', g:G}, ...shuffle(G.drills).map(drillQ), ...G.ex.slice(0, lvlOf(u) > 1 ? 3 : 2).map(e => ({type:'build', en:e[0], es:e[1], out:e[0]}))];
-  if (k === 'story') return [{type:'read', s:u.story}, ...u.story.qs.map(storyQ), phraseQ({...pick(u.story.text.map(t => ({en:t[0], es:t[1], u})), 1)[0]}, 'build')];
-  /* examen: 12 preguntas */
-  const hard = lvlOf(u) > 1;
+  if (k === 'grammar') { const d = shuffle(G.drills); return [{type:'notes', g:G}, ...d.slice(0, 7).map(drillQ), ...d.slice(7).map(fillQ), ...G.ex.slice(0, hard ? 3 : 2).map(e => ({type:'build', en:e[0], es:e[1], out:e[0]}))]; }
+  if (k === 'story') { const lines = u.story.text.map(t => ({en:t[0], es:t[1], u})); return [{type:'read', s:u.story}, ...u.story.qs.map(storyQ), phraseQ(pick(lines, 1)[0], 'build'), phraseQ(pick(lines.filter(l => l.en.split(' ').length < 11), 1)[0], 'dict')]; }
+  if (k === 'chat') { const C = chatQs(u); return [...C, ...C.map(c => ({type:'build', en:c.ans, es:c.bot, chat:true, key:c.key, out:c.ans})), ...pick(C, 2).map(c => phraseQ({en:c.ans, es:c.bes, key:c.key, u}, 'speak'))]; }
+  /* examen: 15 preguntas, se aprueba con 12 */
+  const dr = shuffle(G.drills), C = chatQs(u);
   return shuffle([
-    ...pick(W, hard ? 3 : 4).map((w, i) => wordQ(w, (hard ? ['write', 'es2en', 'listen'] : ['es2en', 'en2es', 'listen', 'write'])[i])),
-    ...pick(P, hard ? 4 : 3).map((p, i) => phraseQ(p, (hard ? ['build', 'dict', 'en2es', 'build'] : ['build', 'en2es', 'en2es'])[i])),
-    ...pick(G.drills, 3).map(drillQ),
-    ...pick(u.story.qs, 2).map(storyQ)
+    ...pick(W, 3).map((w, i) => wordQ(w, ['write', 'es2en', 'listen'][i])), matchQ(pick(W, 5)), wordQ(pick(W, 1)[0], 'tf'),
+    ...pick(P, 3).map((p, i) => phraseQ(p, ['build', 'trans', hard ? 'dict' : 'en2es'][i])),
+    drillQ(dr[0]), drillQ(dr[1]), fillQ(dr[2]),
+    ...pick(u.story.qs, 2).map(storyQ),
+    ...(C.length ? pick(C, 2) : pick(P, 2).map(p => phraseQ(p, 'listen')))
   ]);
 };
 const buildReview = (n = 10) => {
@@ -191,12 +211,15 @@ const buildReview = (n = 10) => {
   const items = open.flatMap(u => [...wordPool(u), ...phrasePool(u)]);
   const weighted = items.flatMap(it => Array(1 + Math.min(4, S.mist[it.key] || 0)).fill(it));
   const chosen = []; for (const it of shuffle(weighted)) { if (!chosen.includes(it)) chosen.push(it); if (chosen.length >= n) break; }
-  return chosen.map(it => it.key[0] === 'w' ? wordQ(it, pick(['listen', 'es2en', 'en2es', 'write'], 1)[0]) : phraseQ(it, pick(['build', 'en2es', 'listen'], 1)[0]));
+  const qs = chosen.map(it => it.key[0] === 'w' ? wordQ(it, pick(['listen', 'es2en', 'en2es', 'write', 'tf'], 1)[0]) : phraseQ(it, pick(['build', 'en2es', 'listen', 'trans'], 1)[0]));
+  const ws = chosen.filter(it => it.key[0] === 'w');
+  if (ws.length >= 4) qs.splice(Math.floor(qs.length / 2), 0, matchQ(ws.slice(0, 5)));
+  return qs;
 };
 
 /* ---------- motor de lecciones ---------- */
 let R = null;
-const start = (steps, meta) => { R = {steps, i:0, total:steps.filter(s => s.type !== 'card' && s.type !== 'notes' && s.type !== 'read').length, right:0, wrong:0, firstTry:new Set(), meta, answered:false}; show('vRun'); step(); };
+const start = (steps, meta) => { R = {steps, i:0, examN:steps.length, total:steps.filter(s => s.type !== 'card' && s.type !== 'notes' && s.type !== 'read').length, right:0, wrong:0, firstTry:new Set(), meta, answered:false}; show('vRun'); step(); };
 const stage = () => $('#stage');
 const setFoot = (label, onClick, state, fb) => {
   const f = $('#foot'); f.className = 'foot' + (state ? ' ' + state : '');
@@ -207,7 +230,7 @@ const step = () => {
   $('#rProg').style.width = (R.i / R.steps.length * 100) + '%';
   $('#rCount').textContent = `${R.i + 1}/${R.steps.length}`;
   R.answered = false; R.sel = null; stage().onclick = null;
-  ({card:stCard, notes:stNotes, read:stRead, choice:stChoice, write:stWrite, build:stBuild, speak:stSpeak})[s.type](s);
+  ({card:stCard, notes:stNotes, read:stRead, choice:stChoice, write:stWrite, build:stBuild, speak:stSpeak, match:stMatch, chat:stChat})[s.type](s);
 };
 const next = () => { R.i++; if (R.i >= R.steps.length) finish(); else step(); };
 const sayBtns = t => `<button class="spk" data-say="${esc(t)}">🔊 Escuchar</button><button class="spk s" data-slow="${esc(t)}">🐢 Lento</button>`;
@@ -215,12 +238,12 @@ const grade = (ok, s, shown) => {
   if (R.answered) return; R.answered = true;
   const first = !s._retry;
   if (ok) { sndOk(); if (first) R.right++; markMist(s.key, false); }
-  else { sndNo(); if (first) R.wrong++; markMist(s.key, true); if (R.meta.k !== 'exam') R.steps.push({...s, _retry:true}); }
+  else { sndNo(); if (first) R.wrong++; markMist(s.key, true); if (R.meta.k !== 'exam' && !s.noRetry) R.steps.push({...s, _retry:true}); }
   const sol = s.after || s.en || s.ans;
   if (ok && s.out) speak(s.out);
   setFoot('Continuar', next, ok ? 'ok' : 'no', ok
     ? `<div class="fb">${pick(['¡Excelente!', '¡Muy bien!', '¡Perfecto!', 'Great job!', 'Awesome!'], 1)[0]}</div>`
-    : `<div class="fb">Casi…</div><div class="fb2">Respuesta correcta: <b>${esc(shown || sol)}</b>${R.meta.k !== 'exam' ? ' · la verás otra vez' : ''}</div>`);
+    : `<div class="fb">Casi…</div><div class="fb2">${s.type === 'match' ? '' : 'Respuesta correcta: '}<b>${esc(shown || sol)}</b>${R.meta.k !== 'exam' && !s.noRetry ? ' · la verás otra vez' : ''}</div>`);
 };
 function stCard(s) {
   const w = s.w, p = s.p;
@@ -256,7 +279,7 @@ function stChoice(s) {
   stage().querySelectorAll('.opt').forEach(b => b.onclick = () => {
     if (R.answered) return;
     stage().querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); R.sel = s.opts[+b.dataset.o];
-    if (/[a-z]/i.test(R.sel) && !s.say && !/[áéíóúñ¿¡]/i.test(R.sel)) speak(R.sel);
+    if (!s.tf && /[a-z]/i.test(R.sel) && !s.say && !/[áéíóúñ¿¡]/i.test(R.sel)) speak(R.sel);
     $('#footBtn').disabled = false;
     $('#footBtn').onclick = () => {
       const ok = R.sel === s.ans;
@@ -266,12 +289,13 @@ function stChoice(s) {
   });
 }
 function stWrite(s) {
-  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : s.dict ? 'Dictado' : 'Escribe la palabra'}</p>${s.big ? `<div style="font-size:72px;text-align:center">${s.big}</div>` : ''}
-    <h2 class="q">${s.prompt}</h2><div style="margin:4px 0 14px">${s.dict ? sayBtns(s.ans) : ''}<button class="spk s" id="hint">💡 Pista</button></div>
+  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : s.dict ? 'Dictado' : s.trans ? 'Traducción' : s.fill ? 'Gramática sin ayuda' : 'Escribe la palabra'}</p>${s.big ? `<div style="font-size:72px;text-align:center">${s.big}</div>` : ''}
+    <h2 class="q">${s.prompt}</h2>${s.sentence ? `<div class="card" style="padding:18px;font-size:22px;font-weight:800;margin:10px 0">${esc(s.sentence).replace('___', '<span style="color:var(--vio)">____</span>')}</div>` : ''}<div style="margin:4px 0 14px">${s.dict ? sayBtns(s.ans) : ''}<button class="spk s" id="hint">💡 Pista</button></div>
     <input class="inp" id="wIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…" aria-label="Respuesta">`;
   const inp = $('#wIn'); setTimeout(() => inp.focus(), 50);
-  $('#hint').onclick = () => { if (s.dict) { speak(s.ans, true); toast(`Tiene ${s.ans.split(' ').length} palabras y empieza con “${s.ans.split(' ')[0]}”`); return; } speak(s.ans); toast(`Empieza con “${s.ans.slice(0, 2)}…” y tiene ${s.ans.replace(/ /g, '').length} letras`); };
-  const check = () => { if (!inp.value.trim() || R.answered) return; inp.disabled = true; grade(norm(inp.value) === norm(s.ans), s, s.ans); };
+  $('#hint').onclick = () => { if (s.trans) { toast(`Empieza con “${s.ans.split(' ').slice(0, 2).join(' ')}…” y tiene ${s.ans.split(' ').length} palabras`); return; } if (s.fill) { toast(`Empieza con “${s.ans[0]}” y tiene ${s.ans.length} letras`); return; } if (s.dict) { speak(s.ans, true); toast(`Tiene ${s.ans.split(' ').length} palabras y empieza con “${s.ans.split(' ')[0]}”`); return; } speak(s.ans); toast(`Empieza con “${s.ans.slice(0, 2)}…” y tiene ${s.ans.replace(/ /g, '').length} letras`); };
+  const check = () => { if (!inp.value.trim() || R.answered) return; inp.disabled = true; grade(canon(inp.value) === canon(s.ans), s, s.after || s.ans); };
+  if (s.trans || s.dict) inp.setAttribute('autocapitalize', 'sentences');
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (R.answered) next(); else check(); } });
   setFoot('Comprobar', check);
 }
@@ -279,7 +303,7 @@ function stBuild(s) {
   const words = s.en.split(' ');
   const toks = shuffle(words.map((w, i) => ({w, i})));
   const chosen = [];
-  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : 'Ordena las palabras'}</p><h2 class="q">${esc(s.es)}</h2>
+  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : s.chat ? 'Ordena tu respuesta a esta pregunta' : 'Ordena las palabras'}</p><h2 class="q">${s.chat ? '🗨️ ' : ''}${esc(s.es)}</h2>
     <div style="margin:4px 0 6px"><button class="spk s" data-slow="${esc(s.en)}">🐢 Escuchar pista</button></div>
     <div class="ans" id="ans"></div><div class="bank" id="bank">${toks.map((t, k) => `<button class="tok" data-k="${k}">${esc(t.w)}</button>`).join('')}</div>`;
   const draw = () => {
@@ -325,29 +349,72 @@ function stSpeak(s) {
   function micFail() { micBroken = true; $('#micB').classList.remove('rec'); $('#micMsg').textContent = 'El micrófono no está disponible aquí. Practica en voz alta y continúa.'; R.answered = true; setFoot('Continuar', next, '', ''); }
 }
 
+function stMatch(s) {
+  const n = s.pairs.length, L = shuffle(s.pairs.map((p, i) => ({t:p[0], i}))), Rt = shuffle(s.pairs.map((p, i) => ({t:p[1], i})));
+  let a = null, b = null, errs = 0, done = 0;
+  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : 'Une las parejas'}</p><h2 class="q">Toca una palabra en inglés y su significado</h2>
+    <div class="mt"><div class="mcol">${L.map(x => `<button class="opt mb" data-ml="${x.i}">${esc(x.t)}</button>`).join('')}</div><div class="mcol">${Rt.map(x => `<button class="opt mb" data-mr="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`;
+  setFoot('Une todas las parejas', () => {}, '', ''); $('#footBtn').disabled = true;
+  const sel = () => stage().querySelectorAll('.mb').forEach(x => x.classList.toggle('sel', x === a || x === b));
+  stage().onclick = e => {
+    const t = e.target.closest('.mb'); if (!t || t.disabled || R.answered) return;
+    if (t.dataset.ml != null) { a = a === t ? null : t; speak(s.pairs[+t.dataset.ml][0]); } else { b = b === t ? null : t; }
+    sel();
+    if (a && b) {
+      const ok = a.dataset.ml === b.dataset.mr, x = a, y = b; a = b = null;
+      if (ok) { [x, y].forEach(z => { z.classList.remove('sel'); z.classList.add('ok'); z.disabled = true; }); tone([[660, .08], [880, .1]]); done++; markMist(s.keys[+x.dataset.ml], false); }
+      else { errs++; sndNo(); markMist(s.keys[+x.dataset.ml], true); [x, y].forEach(z => { z.classList.remove('sel'); z.classList.add('no'); }); setTimeout(() => [x, y].forEach(z => z.classList.remove('no')), 450); }
+      if (done === n) grade(errs === 0, s, errs ? `${errs} ${errs > 1 ? 'parejas equivocadas' : 'pareja equivocada'} antes de terminar` : '');
+    }
+  };
+}
+const bubble = (t, me) => `<div class="bb${me ? ' me' : ''}">${me ? '' : '<span class="av">🧑</span>'}<div class="bt">${esc(t)}</div></div>`;
+function stChat(s) {
+  const D = (U.find(u => u.id === s.uid) || {}).dialog || [];
+  let h = ''; for (let j = 0; j < s.i; j++) h += bubble(D[j][0]) + bubble(D[j][2], true);
+  stage().innerHTML = `<p class="qs">${s._retry ? '🔁 Otra vez' : 'Conversación · responde en inglés'}</p>
+    <div class="chat" id="chat">${h}<div class="bb"><span class="av">🧑</span><div class="bt">${esc(s.bot)}<div class="tools"><button class="mini" data-say="${esc(s.bot)}">🔊</button><button class="mini" data-slow="${esc(s.bot)}">🐢</button><button class="mini" id="esB">🇪🇸 Ayuda</button></div><div class="muted" id="esT" hidden style="font-weight:600;font-size:15px;margin-top:4px">${esc(s.bes)}</div></div></div></div>
+    <p class="muted" style="margin:10px 0 8px;font-weight:800">Elige tu respuesta:</p>
+    <div class="opts">${s.opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`;
+  $('#esB').onclick = () => { $('#esT').hidden = !$('#esT').hidden; };
+  setTimeout(() => speak(s.bot), 200);
+  setFoot('Comprobar', () => {}, '', ''); $('#footBtn').disabled = true;
+  stage().querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (R.answered) return;
+    stage().querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); R.sel = s.opts[+b.dataset.o];
+    $('#footBtn').disabled = false;
+    $('#footBtn').onclick = () => {
+      const ok = R.sel === s.ans;
+      stage().querySelectorAll('.opt').forEach(x => { const v = s.opts[+x.dataset.o]; if (v === s.ans) x.classList.add('ok'); else if (x.classList.contains('sel')) x.classList.add('no'); x.disabled = true; });
+      $('#chat').insertAdjacentHTML('beforeend', bubble(s.ans, true));
+      grade(ok, s, s.ans);
+    };
+  });
+}
+
 /* ---------- final de lección ---------- */
 const finish = () => {
   const {meta} = R, total = R.right + R.wrong, pct = total ? R.right / total : 1;
   let xp = 0, title = '¡Lección completada!', big = '🎉', extra = '';
   if (meta.k === 'review') { xp = 15; S.reviews++; title = '¡Repaso listo!'; big = '🧠'; }
   else if (meta.k === 'exam') {
-    const pass = R.right >= 10;
+    const need = Math.ceil(R.examN * .8), pass = R.right >= need;
     if (pass) {
       xp = 30; big = '🏅'; title = '¡Examen aprobado!';
       const d = doneOf(meta.u.id); LESSONS.forEach(l => { if (!d.includes(l.k)) d.push(l.k); }); S.done[meta.u.id] = d;
-      if (R.right === 12) S.perfect++;
+      if (R.right === R.examN) S.perfect++;
       const ni = U.indexOf(meta.u) + 1;
       extra = ni < U.length ? `<p class="muted">Se abrió la unidad ${ni + 1}: <b>${esc(U[ni].t)}</b> ${U[ni].ic}${lvlOf(U[ni]) !== lvlOf(meta.u) ? ` · ¡Empieza el ${esc(LV[lvlOf(U[ni])].name)}!` : ''}</p>` : '';
-    } else { xp = 5; big = '💪'; title = '¡Casi lo logras!'; extra = `<p class="muted">Necesitas 10 de 12. Repasa las lecciones y vuelve a intentarlo.</p>`; }
+    } else { xp = 5; big = '💪'; title = '¡Casi lo logras!'; extra = `<p class="muted">Necesitas ${need} de ${R.examN}. Repasa las lecciones y vuelve a intentarlo.</p>`; }
   } else {
     xp = 10 + (R.wrong === 0 ? 5 : 0);
     const d = doneOf(meta.u.id); if (!d.includes(meta.k)) { d.push(meta.k); S.done[meta.u.id] = d; }
   }
   addXp(xp); save(); sndWin();
-  const final = meta.k === 'exam' && isLastOfLevel(meta.u) && R.right >= 10;
+  const final = meta.k === 'exam' && isLastOfLevel(meta.u) && R.right >= Math.ceil(R.examN * .8);
   const flv = final ? lvlOf(meta.u) : 0;
   $('#vDone').innerHTML = `<div class="done"><div class="big">${final ? '🏆' : big}</div><h1>${final ? `¡Terminaste el Nivel ${flv}!` : title}</h1>${extra}
-    <div class="stats"><div class="card"><b>+${xp}</b><span>puntos</span></div><div class="card"><b>${meta.k === 'exam' ? `${R.right}/12` : Math.round(pct * 100) + '%'}</b><span>${meta.k === 'exam' ? 'correctas' : 'a la primera'}</span></div><div class="card"><b>🔥 ${S.streak}</b><span>días seguidos</span></div></div>
+    <div class="stats"><div class="card"><b>+${xp}</b><span>puntos</span></div><div class="card"><b>${meta.k === 'exam' ? `${R.right}/${R.examN}` : Math.round(pct * 100) + '%'}</b><span>${meta.k === 'exam' ? 'correctas' : 'a la primera'}</span></div><div class="card"><b>🔥 ${S.streak}</b><span>días seguidos</span></div></div>
     ${final ? '<button class="btn sun full" id="toCert">🎓 Ver mi certificado</button><div style="height:10px"></div>' : ''}
     <button class="btn full" id="doneBtn">${meta.u ? 'Seguir con la unidad' : 'Volver al inicio'}</button></div>`;
   show('vDone');

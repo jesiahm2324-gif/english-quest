@@ -146,3 +146,1892 @@ window.UNITS.push(
 {"id": "u19", "t": "Technology", "es": "Tecnología y phrasal verbs", "ic": "📱", "lvl": 2, "words": [["turn on", "encender", "💡"], ["turn off", "apagar", "🔌"], ["look for", "buscar", "🔦"], ["give up", "rendirse", "🏳️"], ["find out", "averiguar", "🕵️"], ["log in", "iniciar sesión", "🔐"], ["download", "descargar", "⬇️"], ["charge", "cargar (batería)", "🔋"], ["password", "contraseña", "🔑"], ["screen", "pantalla", "📱"]], "phrases": [["Can you turn off the light, please?", "¿Puedes apagar la luz, por favor?"], ["I'm looking for my phone.", "Estoy buscando mi teléfono."], ["Don't give up! You can do it.", "¡No te rindas! Tú puedes."], ["My battery is low. I need to charge it.", "Tengo poca batería. Necesito cargarlo."], ["Never share your password.", "Nunca compartas tu contraseña."], ["Let's find out the answer.", "Averigüemos la respuesta."]], "grammar": {"title": "Phrasal verbs (verbo + partícula)", "notes": ["Un verbo + una palabrita cambia el significado: look (mirar) → look for (buscar).", "turn on / turn off = encender / apagar", "give up = rendirse · find out = averiguar", "wake up = despertarse · get up = levantarse", "Con pronombre, va en medio: Turn it off. (no: Turn off it)"], "ex": [["Turn on the TV, please.", "Enciende la tele, por favor."], ["I gave up chocolate for a month.", "Dejé el chocolate por un mes."], ["I'm looking for my keys.", "Estoy buscando mis llaves."]], "drills": [["It is dark. Please turn ___ the light.", "on", ["on", "off", "up"]], ["I can't find my book. I'm looking ___ it.", "for", ["at", "for", "after"]], ["Don't give ___! Try again.", "up", ["in", "up", "out"]], ["Nobody is watching the TV. Turn it ___.", "off", ["on", "off", "up"]], ["I want to find ___ the answer.", "out", ["up", "out", "on"]], ["I wake ___ at six every day.", "up", ["on", "up", "off"]]]}, "story": {"title": "The Lost Phone", "text": [["Yesterday, Sofia couldn't find her phone.", "Ayer, Sofía no encontraba su teléfono."], ["She looked for it everywhere: in her room, in the kitchen and in her backpack.", "Lo buscó por todas partes: en su cuarto, en la cocina y en su mochila."], ["She almost gave up, but then she had an idea.", "Casi se rindió, pero luego tuvo una idea."], ["She logged in to her account on her mother's computer.", "Inició sesión en su cuenta en la computadora de su mamá."], ["She found out that the phone was at Luis's house!", "¡Averiguó que el teléfono estaba en la casa de Luis!"], ["She had left it there after they did homework together.", "Lo había dejado allí después de hacer la tarea juntos."], ["When she got it back, the battery was dead, so she charged it.", "Cuando lo recuperó, no tenía batería, así que lo cargó."], ["Now she always turns on the location option on her phone.", "Ahora siempre activa la ubicación en su teléfono."]], "qs": [["What was Sofia looking for?", "Her phone", ["Her backpack", "Her phone", "Her keys"]], ["What did she use to find it?", "Her mother's computer", ["Her father's phone", "Her mother's computer", "A map"]], ["Where was the phone?", "At Luis's house", ["At school", "At Luis's house", "In the kitchen"]], ["What did she do when she got it back?", "She charged it", ["She turned it off", "She charged it", "She gave it to Mateo"]]]}},
 {"id": "u20", "t": "Dreams", "es": "Sueños e imaginación (segundo condicional)", "ic": "✨", "lvl": 2, "words": [["rich", "rico", "💰"], ["world", "mundo", "🌎"], ["superpower", "superpoder", "🦸"], ["invisible", "invisible", "👻"], ["million", "millón", "💵"], ["planet", "planeta", "🪐"], ["ocean", "océano", "🌊"], ["help", "ayudar", "🤲"], ["choose", "elegir", "👆"], ["imagine", "imaginar", "🌈"]], "phrases": [["If I were rich, I would travel around the world.", "Si fuera rica, viajaría por el mundo."], ["If I had a superpower, I would fly.", "Si tuviera un superpoder, volaría."], ["What would you do if you won a million dollars?", "¿Qué harías si ganaras un millón de dólares?"], ["I would help my family.", "Ayudaría a mi familia."], ["If I were you, I wouldn't do that.", "Yo que tú, no haría eso."], ["Imagine a world without plastic.", "Imagina un mundo sin plástico."]], "grammar": {"title": "Segundo condicional (si fuera…, haría…)", "notes": ["Para situaciones imaginarias o poco probables.", "If + pasado simple, would + verbo: If I had wings, I would fly.", "Con \"be\" se usa were para todos: If I were…, If she were…", "would = -ría en español: I would travel = viajaría · wouldn't = no + -ría", "Para dar consejos: If I were you, I would… = Yo que tú…"], "ex": [["If I had a dog, I would walk it every day.", "Si tuviera un perro, lo sacaría a pasear todos los días."], ["If she were here, she would help us.", "Si ella estuviera aquí, nos ayudaría."], ["What would you do if you were invisible?", "¿Qué harías si fueras invisible?"]], "drills": [["If I ___ a million dollars, I would buy a house.", "had", ["have", "had", "will have"]], ["If I were rich, I ___ travel a lot.", "would", ["will", "would", "am"]], ["If she ___ here, she would help us.", "were", ["is", "were", "will be"]], ["What would you do if you ___ invisible?", "were", ["are", "were", "will be"]], ["If I were you, I ___ eat that.", "wouldn't", ["won't", "wouldn't", "don't"]], ["If we had more time, we would ___ more.", "read", ["read", "reading", "to read"]]]}, "story": {"title": "If I Had a Superpower", "text": [["In English class, the teacher asked, \"What would you do if you had a superpower?\"", "En la clase de inglés, la maestra preguntó: \"¿Qué harían si tuvieran un superpoder?\""], ["Luis said, \"If I could fly, I would visit every country in the world.\"", "Luis dijo: \"Si pudiera volar, visitaría todos los países del mundo\"."], ["Another student said she would be invisible and play jokes on her brother.", "Otra estudiante dijo que sería invisible y le haría bromas a su hermano."], ["Sofia thought for a moment.", "Sofía pensó un momento."], ["\"If I had a superpower, I would clean the oceans,\" she said.", "\"Si tuviera un superpoder, limpiaría los océanos\", dijo."], ["\"There is too much plastic, and the animals need help.\"", "\"Hay demasiado plástico y los animales necesitan ayuda.\""], ["The teacher smiled. \"You don't need a superpower to help the planet.\"", "La maestra sonrió: \"No necesitas un superpoder para ayudar al planeta\"."], ["\"If everyone did a little, the world would be a better place.\"", "\"Si todos hiciéramos un poco, el mundo sería un lugar mejor.\""]], "qs": [["What would Luis do if he could fly?", "Visit every country", ["Clean the oceans", "Visit every country", "Play jokes"]], ["What would Sofia do?", "Clean the oceans", ["Fly to the moon", "Clean the oceans", "Be invisible"]], ["Why does Sofia want to help?", "There is too much plastic", ["She likes swimming", "There is too much plastic", "Her teacher asked her"]], ["What did the teacher say?", "You don't need a superpower to help", ["Superpowers are real", "You don't need a superpower to help", "Study more"]]]}}
 );
+
+/* ---------- MÁS CONTENIDO: palabras, frases, ejercicios y conversaciones extra ---------- */
+window.EXTRA = {
+"u1": {
+"words": [
+[
+"please",
+"por favor",
+"🙏"
+],
+[
+"thank you",
+"gracias",
+"💖"
+],
+[
+"sorry",
+"perdón",
+"😔"
+],
+[
+"yes",
+"sí",
+"👍"
+],
+[
+"no",
+"no",
+"👎"
+]
+],
+"phrases": [
+[
+"Good morning!",
+"¡Buenos días!"
+],
+[
+"See you tomorrow.",
+"Nos vemos mañana."
+],
+[
+"This is my friend Luis.",
+"Este es mi amigo Luis."
+]
+],
+"drills": [
+[
+"___ name is Sofia.",
+"My",
+[
+"My",
+"I",
+"Me"
+]
+],
+[
+"___ are you? I am fine.",
+"How",
+[
+"What",
+"How",
+"Who"
+]
+],
+[
+"___ are you from? I am from Nicaragua.",
+"Where",
+[
+"Where",
+"What",
+"When"
+]
+],
+[
+"I ___ not tired.",
+"am",
+[
+"am",
+"is",
+"are"
+]
+]
+],
+"dialog": [
+[
+"Hi! What is your name?",
+"¡Hola! ¿Cómo te llamas?",
+"My name is Sofia.",
+[
+"I am twelve.",
+"I am fine."
+]
+],
+[
+"Nice to meet you! How old are you?",
+"¡Mucho gusto! ¿Cuántos años tienes?",
+"I am twelve years old.",
+[
+"I am from Nicaragua.",
+"My name is Sofia."
+]
+],
+[
+"Where are you from?",
+"¿De dónde eres?",
+"I am from Nicaragua.",
+[
+"I am twelve years old.",
+"Goodbye!"
+]
+]
+]
+},
+"u2": {
+"words": [
+[
+"son",
+"hijo",
+"👨‍👦"
+],
+[
+"daughter",
+"hija",
+"👩‍👧"
+],
+[
+"parents",
+"padres",
+"👫"
+],
+[
+"husband",
+"esposo",
+"🤵"
+],
+[
+"wife",
+"esposa",
+"👰"
+]
+],
+"phrases": [
+[
+"How many brothers do you have?",
+"¿Cuántos hermanos tienes?"
+],
+[
+"My grandmother lives with us.",
+"Mi abuela vive con nosotros."
+],
+[
+"I love my family.",
+"Amo a mi familia."
+]
+],
+"drills": [
+[
+"I have two ___.",
+"sisters",
+[
+"sister",
+"sisters",
+"sisteres"
+]
+],
+[
+"She ___ one brother.",
+"has",
+[
+"have",
+"has",
+"is"
+]
+],
+[
+"They ___ three children.",
+"have",
+[
+"have",
+"has",
+"are"
+]
+],
+[
+"___ is my aunt. (ella)",
+"She",
+[
+"He",
+"She",
+"They"
+]
+]
+],
+"dialog": [
+[
+"Is this your family in the photo?",
+"¿Esta es tu familia en la foto?",
+"Yes, this is my family.",
+[
+"Yes, I am twelve.",
+"No, I am fine."
+]
+],
+[
+"Who is the tall man?",
+"¿Quién es el hombre alto?",
+"He is my father.",
+[
+"She is my mother.",
+"It is my dog."
+]
+],
+[
+"Do you have any brothers or sisters?",
+"¿Tienes hermanos o hermanas?",
+"I have one brother.",
+[
+"I have a big house.",
+"I am a student."
+]
+]
+]
+},
+"u3": {
+"words": [
+[
+"eraser",
+"borrador",
+"🧽"
+],
+[
+"board",
+"pizarra",
+"⬛"
+],
+[
+"lunch box",
+"lonchera",
+"🍱"
+],
+[
+"pen",
+"lapicero",
+"🖊️"
+],
+[
+"map",
+"mapa",
+"🗺️"
+]
+],
+"phrases": [
+[
+"May I come in?",
+"¿Puedo pasar?"
+],
+[
+"What page is it?",
+"¿Qué página es?"
+],
+[
+"I forgot my homework.",
+"Olvidé mi tarea."
+]
+],
+"drills": [
+[
+"I need ___ pen.",
+"a",
+[
+"a",
+"an"
+]
+],
+[
+"She has ___ orange.",
+"an",
+[
+"a",
+"an"
+]
+],
+[
+"___ are my pencils. (estos)",
+"These",
+[
+"This",
+"These",
+"That"
+]
+],
+[
+"There are three ___ on the desk.",
+"boxes",
+[
+"box",
+"boxs",
+"boxes"
+]
+]
+],
+"dialog": [
+[
+"Good morning, class! Do you have your homework?",
+"¡Buenos días, clase! ¿Tienen su tarea?",
+"Yes, here it is.",
+[
+"Good night!",
+"I am a pencil."
+]
+],
+[
+"Can you open your book to page ten?",
+"¿Puedes abrir tu libro en la página diez?",
+"Sure, page ten.",
+[
+"I like pizza.",
+"My name is ten."
+]
+],
+[
+"Do you have any questions?",
+"¿Tienen alguna pregunta?",
+"Can you repeat, please?",
+[
+"I am from Managua.",
+"Yes, I have a dog."
+]
+]
+]
+},
+"u4": {
+"words": [
+[
+"get dressed",
+"vestirse",
+"👕"
+],
+[
+"take the bus",
+"tomar el bus",
+"🚌"
+],
+[
+"come home",
+"llegar a casa",
+"🏠"
+],
+[
+"have dinner",
+"cenar",
+"🍲"
+],
+[
+"read a book",
+"leer un libro",
+"📖"
+]
+],
+"phrases": [
+[
+"I always eat breakfast with my family.",
+"Siempre desayuno con mi familia."
+],
+[
+"She usually takes the bus.",
+"Ella normalmente toma el bus."
+],
+[
+"What do you do after school?",
+"¿Qué haces después de la escuela?"
+]
+],
+"drills": [
+[
+"He ___ dinner at seven.",
+"has",
+[
+"have",
+"has",
+"haves"
+]
+],
+[
+"We ___ to school by bus.",
+"go",
+[
+"go",
+"goes",
+"going"
+]
+],
+[
+"She ___ like mornings.",
+"doesn't",
+[
+"don't",
+"doesn't",
+"isn't"
+]
+],
+[
+"___ you get up early?",
+"Do",
+[
+"Do",
+"Does",
+"Are"
+]
+]
+],
+"dialog": [
+[
+"What time do you wake up?",
+"¿A qué hora te despiertas?",
+"I wake up at six.",
+[
+"I go to bed.",
+"It is Monday."
+]
+],
+[
+"What do you eat for breakfast?",
+"¿Qué desayunas?",
+"I eat gallo pinto and eggs.",
+[
+"I take the bus.",
+"I am fine, thanks."
+]
+],
+[
+"What do you do after school?",
+"¿Qué haces después de la escuela?",
+"I do my homework.",
+[
+"I wake up at six.",
+"I am twelve."
+]
+]
+]
+},
+"u5": {
+"words": [
+[
+"egg",
+"huevo",
+"🥚"
+],
+[
+"milk",
+"leche",
+"🥛"
+],
+[
+"soup",
+"sopa",
+"🍜"
+],
+[
+"sugar",
+"azúcar",
+"🍬"
+],
+[
+"coffee",
+"café",
+"☕"
+]
+],
+"phrases": [
+[
+"What would you like to eat?",
+"¿Qué te gustaría comer?"
+],
+[
+"The food is delicious!",
+"¡La comida está deliciosa!"
+],
+[
+"I don't like coffee.",
+"No me gusta el café."
+]
+],
+"drills": [
+[
+"My mom ___ coffee.",
+"likes",
+[
+"like",
+"likes",
+"liking"
+]
+],
+[
+"Do you ___ soup?",
+"like",
+[
+"like",
+"likes",
+"liking"
+]
+],
+[
+"They don't ___ fish.",
+"eat",
+[
+"eat",
+"eats",
+"eating"
+]
+],
+[
+"I love ___ pancakes.",
+"making",
+[
+"make",
+"making",
+"makes"
+]
+]
+],
+"dialog": [
+[
+"Hello! What would you like to eat?",
+"¡Hola! ¿Qué te gustaría comer?",
+"I would like chicken and rice, please.",
+[
+"I am twelve years old.",
+"I like soccer."
+]
+],
+[
+"And to drink?",
+"¿Y de tomar?",
+"Orange juice, please.",
+[
+"A big table.",
+"Yes, I am hungry."
+]
+],
+[
+"Do you like your food?",
+"¿Te gusta tu comida?",
+"Yes, it is delicious!",
+[
+"No, I am a student.",
+"It is Monday."
+]
+]
+]
+},
+"u6": {
+"words": [
+[
+"month",
+"mes",
+"🗓️"
+],
+[
+"year",
+"año",
+"📆"
+],
+[
+"hour",
+"hora",
+"⏱️"
+],
+[
+"minute",
+"minuto",
+"⏲️"
+],
+[
+"yesterday",
+"ayer",
+"⬅️"
+]
+],
+"phrases": [
+[
+"It's a quarter past nine.",
+"Son las nueve y cuarto."
+],
+[
+"My favorite day is Saturday.",
+"Mi día favorito es el sábado."
+],
+[
+"When is your birthday?",
+"¿Cuándo es tu cumpleaños?"
+]
+],
+"drills": [
+[
+"The movie starts ___ eight o'clock.",
+"at",
+[
+"in",
+"on",
+"at"
+]
+],
+[
+"We have no school ___ Sunday.",
+"on",
+[
+"in",
+"on",
+"at"
+]
+],
+[
+"I was born ___ 2014.",
+"in",
+[
+"in",
+"on",
+"at"
+]
+],
+[
+"She studies ___ the afternoon.",
+"in",
+[
+"in",
+"on",
+"at"
+]
+]
+],
+"dialog": [
+[
+"Excuse me, what time is it?",
+"Disculpa, ¿qué hora es?",
+"It's half past three.",
+[
+"It is Monday.",
+"I am fine."
+]
+],
+[
+"What day is today?",
+"¿Qué día es hoy?",
+"Today is Friday.",
+[
+"It's three o'clock.",
+"My birthday is in May."
+]
+],
+[
+"When is your birthday?",
+"¿Cuándo es tu cumpleaños?",
+"My birthday is in October.",
+[
+"It is half past seven.",
+"On the weekend."
+]
+]
+]
+},
+"u7": {
+"words": [
+[
+"school",
+"escuela",
+"🏫"
+],
+[
+"market",
+"mercado",
+"🧺"
+],
+[
+"pharmacy",
+"farmacia",
+"💊"
+],
+[
+"bus stop",
+"parada de bus",
+"🚏"
+],
+[
+"police station",
+"estación de policía",
+"🚓"
+]
+],
+"phrases": [
+[
+"Excuse me, how do I get to the market?",
+"Disculpe, ¿cómo llego al mercado?"
+],
+[
+"It is on the corner.",
+"Está en la esquina."
+],
+[
+"Turn right at the bank.",
+"Gire a la derecha en el banco."
+]
+],
+"drills": [
+[
+"There ___ a pharmacy on my street.",
+"is",
+[
+"is",
+"are"
+]
+],
+[
+"There ___ many people in the park.",
+"are",
+[
+"is",
+"are"
+]
+],
+[
+"The bus stop is ___ front of the school.",
+"in",
+[
+"in",
+"on",
+"at"
+]
+],
+[
+"___ there any restaurants near here?",
+"Are",
+[
+"Is",
+"Are",
+"Do"
+]
+]
+],
+"dialog": [
+[
+"Excuse me, where is the library?",
+"Disculpa, ¿dónde está la biblioteca?",
+"It is next to the church.",
+[
+"I like books.",
+"It is Monday."
+]
+],
+[
+"Is it far from here?",
+"¿Está lejos de aquí?",
+"No, it is near. Go straight.",
+[
+"Yes, I am twelve.",
+"I have a dog."
+]
+],
+[
+"Thank you very much!",
+"¡Muchas gracias!",
+"You're welcome!",
+[
+"Turn left.",
+"I am fine."
+]
+]
+]
+},
+"u8": {
+"words": [
+[
+"paint",
+"pintar",
+"🖌️"
+],
+[
+"play chess",
+"jugar ajedrez",
+"♟️"
+],
+[
+"run",
+"correr",
+"🏃"
+],
+[
+"write",
+"escribir",
+"✏️"
+],
+[
+"watch movies",
+"ver películas",
+"🎬"
+]
+],
+"phrases": [
+[
+"I can run very fast.",
+"Puedo correr muy rápido."
+],
+[
+"He can't play chess.",
+"Él no sabe jugar ajedrez."
+],
+[
+"Can you help me, please?",
+"¿Me puedes ayudar, por favor?"
+]
+],
+"drills": [
+[
+"Fish ___ swim.",
+"can",
+[
+"can",
+"can't"
+]
+],
+[
+"A dog ___ fly.",
+"can't",
+[
+"can",
+"can't"
+]
+],
+[
+"Can you ___ the guitar?",
+"play",
+[
+"play",
+"plays",
+"playing"
+]
+],
+[
+"She can ___ three languages.",
+"speak",
+[
+"speak",
+"speaks",
+"to speak"
+]
+]
+],
+"dialog": [
+[
+"What do you do in your free time?",
+"¿Qué haces en tu tiempo libre?",
+"I like drawing and dancing.",
+[
+"I am from Nicaragua.",
+"It is three o'clock."
+]
+],
+[
+"Can you play the guitar?",
+"¿Sabes tocar la guitarra?",
+"No, I can't, but I can sing.",
+[
+"Yes, I am a guitar.",
+"I like pizza."
+]
+],
+[
+"Let's sing together at the talent show!",
+"¡Cantemos juntos en el show de talentos!",
+"Great idea!",
+[
+"I am hungry.",
+"Turn left."
+]
+]
+]
+},
+"u9": {
+"words": [
+[
+"sweater",
+"suéter",
+"🧶"
+],
+[
+"boots",
+"botas",
+"🥾"
+],
+[
+"T-shirt",
+"camiseta",
+"👚"
+],
+[
+"sunny",
+"soleado",
+"☀️"
+],
+[
+"cold",
+"frío",
+"🥶"
+]
+],
+"phrases": [
+[
+"What's the weather like?",
+"¿Cómo está el clima?"
+],
+[
+"It's cold. Wear your jacket.",
+"Hace frío. Ponte la chaqueta."
+],
+[
+"Look! The sun is shining.",
+"¡Mira! El sol está brillando."
+]
+],
+"drills": [
+[
+"Listen! The birds ___ singing.",
+"are",
+[
+"is",
+"are",
+"am"
+]
+],
+[
+"She ___ wearing a hat today.",
+"is",
+[
+"is",
+"are",
+"am"
+]
+],
+[
+"I am ___ a letter.",
+"writing",
+[
+"writeing",
+"writing",
+"write"
+]
+],
+[
+"Is it ___ now?",
+"raining",
+[
+"rain",
+"rains",
+"raining"
+]
+]
+],
+"dialog": [
+[
+"Hi! What are you doing?",
+"¡Hola! ¿Qué estás haciendo?",
+"I'm studying English.",
+[
+"I study every day.",
+"I am twelve."
+]
+],
+[
+"What's the weather like there?",
+"¿Cómo está el clima allá?",
+"It's raining a lot.",
+[
+"I am wearing a jacket.",
+"It is Monday."
+]
+],
+[
+"Are you wearing your jacket?",
+"¿Llevas puesta tu chaqueta?",
+"Yes, I am.",
+[
+"Yes, I do.",
+"No, it is raining."
+]
+]
+]
+},
+"u10": {
+"words": [
+[
+"came",
+"vino (come)",
+"🚶‍♀️"
+],
+[
+"took",
+"tomó (take)",
+"📸"
+],
+[
+"gave",
+"dio (give)",
+"🤲"
+],
+[
+"slept",
+"durmió (sleep)",
+"😴"
+],
+[
+"studied",
+"estudió (study)",
+"📚"
+]
+],
+"phrases": [
+[
+"I went to bed early last night.",
+"Anoche me acosté temprano."
+],
+[
+"Where did you go yesterday?",
+"¿Adónde fuiste ayer?"
+],
+[
+"We didn't have class on Monday.",
+"No tuvimos clase el lunes."
+]
+],
+"drills": [
+[
+"She ___ for the test yesterday.",
+"studied",
+[
+"study",
+"studied",
+"studyed"
+]
+],
+[
+"I ___ eight hours last night.",
+"slept",
+[
+"sleep",
+"sleeped",
+"slept"
+]
+],
+[
+"Did she ___ to the party?",
+"come",
+[
+"come",
+"came",
+"comes"
+]
+],
+[
+"They ___ me a nice gift.",
+"gave",
+[
+"give",
+"gave",
+"given"
+]
+]
+],
+"dialog": [
+[
+"What did you do last weekend?",
+"¿Qué hiciste el fin de semana pasado?",
+"I visited my grandparents.",
+[
+"I visit my grandparents.",
+"I am visiting them."
+]
+],
+[
+"Did you have fun?",
+"¿Te divertiste?",
+"Yes, I did. It was great!",
+[
+"Yes, I do.",
+"Yes, I am."
+]
+],
+[
+"What did you eat?",
+"¿Qué comiste?",
+"We ate nacatamales.",
+[
+"We eat nacatamales.",
+"We are eating."
+]
+]
+]
+},
+"u11": {
+"words": [
+[
+"passport",
+"pasaporte",
+"🛂"
+],
+[
+"hotel",
+"hotel",
+"🏨"
+],
+[
+"mountain",
+"montaña",
+"⛰️"
+],
+[
+"trip",
+"viaje",
+"🧭"
+],
+[
+"soon",
+"pronto",
+"⏩"
+]
+],
+"phrases": [
+[
+"I'm going to study medicine.",
+"Voy a estudiar medicina."
+],
+[
+"It will be cold tonight.",
+"Va a hacer frío esta noche."
+],
+[
+"I'll help you with your homework.",
+"Te ayudaré con tu tarea."
+]
+],
+"drills": [
+[
+"We are going ___ visit the volcano.",
+"to",
+[
+"to",
+"for",
+"at"
+]
+],
+[
+"He ___ going to buy a ticket.",
+"is",
+[
+"am",
+"is",
+"are"
+]
+],
+[
+"Don't worry, I ___ help you.",
+"will",
+[
+"will",
+"am",
+"going"
+]
+],
+[
+"Look at the clouds! It ___ going to rain.",
+"is",
+[
+"is",
+"will",
+"are"
+]
+]
+],
+"dialog": [
+[
+"What are you going to do this summer?",
+"¿Qué vas a hacer este verano?",
+"I am going to travel to Costa Rica.",
+[
+"I went to Costa Rica.",
+"I travel every day."
+]
+],
+[
+"Who are you going to visit?",
+"¿A quién vas a visitar?",
+"I am going to visit my aunt.",
+[
+"I visited my aunt.",
+"My aunt is tall."
+]
+],
+[
+"I think it will be amazing!",
+"¡Creo que será increíble!",
+"Yes, I think so too!",
+[
+"No, I am twelve.",
+"It is raining now."
+]
+]
+]
+},
+"u12": {
+"words": [
+[
+"old",
+"viejo",
+"🧓"
+],
+[
+"young",
+"joven",
+"👶"
+],
+[
+"beautiful",
+"bonito",
+"🌸"
+],
+[
+"fast",
+"rápido",
+"🐆"
+],
+[
+"slow",
+"lento",
+"🐢"
+]
+],
+"phrases": [
+[
+"A cheetah is faster than a dog.",
+"Un guepardo es más rápido que un perro."
+],
+[
+"My grandmother is very kind.",
+"Mi abuela es muy amable."
+],
+[
+"Who is the tallest in your class?",
+"¿Quién es el más alto de tu clase?"
+]
+],
+"drills": [
+[
+"A turtle is ___ than a rabbit.",
+"slower",
+[
+"slow",
+"slower",
+"slowest"
+]
+],
+[
+"This is the ___ beautiful place in Nicaragua.",
+"most",
+[
+"more",
+"most",
+"much"
+]
+],
+[
+"My English is ___ than last year.",
+"better",
+[
+"good",
+"better",
+"best"
+]
+],
+[
+"That was the ___ day of my life!",
+"worst",
+[
+"bad",
+"worse",
+"worst"
+]
+]
+],
+"dialog": [
+[
+"Can you describe your best friend?",
+"¿Puedes describir a tu mejor amigo?",
+"He is tall and very funny.",
+[
+"He is taller than.",
+"He tall and funny."
+]
+],
+[
+"Is he older than you?",
+"¿Es mayor que tú?",
+"Yes, he is older than me.",
+[
+"Yes, he is more old than me.",
+"Yes, he is oldest."
+]
+],
+[
+"Who is the funniest person in your family?",
+"¿Quién es la persona más graciosa de tu familia?",
+"My brother is the funniest.",
+[
+"My brother is funnier.",
+"My brother is the most funny."
+]
+]
+]
+},
+"u13": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"Have you ever ___ a horse?",
+"ridden",
+[
+"rode",
+"ridden",
+"ride"
+]
+],
+[
+"I have ___ my homework already.",
+"done",
+[
+"did",
+"done",
+"do"
+]
+],
+[
+"She has lived in León ___ five years.",
+"for",
+[
+"for",
+"since",
+"ago"
+]
+],
+[
+"___ you ever seen a volcano?",
+"Have",
+[
+"Did",
+"Have",
+"Are"
+]
+]
+],
+"dialog": [
+[
+"Have you ever been to the beach?",
+"¿Alguna vez has ido a la playa?",
+"Yes, I have been to San Juan del Sur.",
+[
+"Yes, I go to the beach.",
+"Yes, I am at the beach."
+]
+],
+[
+"Have you ever flown in a plane?",
+"¿Alguna vez has volado en avión?",
+"No, I haven't. Never.",
+[
+"No, I didn't fly.",
+"No, I am not."
+]
+],
+[
+"What is the best place you have visited?",
+"¿Cuál es el mejor lugar que has visitado?",
+"The best place I have visited is Ometepe.",
+[
+"I visit Ometepe.",
+"I will visit Ometepe."
+]
+]
+]
+},
+"u14": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"The phone rang while I ___ a shower.",
+"was taking",
+[
+"was taking",
+"took",
+"am taking"
+]
+],
+[
+"We ___ watching TV when the lights went out.",
+"were",
+[
+"was",
+"were",
+"are"
+]
+],
+[
+"What was she doing when you ___?",
+"called",
+[
+"called",
+"were calling",
+"call"
+]
+],
+[
+"It ___ raining when we left school.",
+"was",
+[
+"was",
+"were",
+"is"
+]
+]
+],
+"dialog": [
+[
+"What were you doing last night at nine?",
+"¿Qué estabas haciendo anoche a las nueve?",
+"I was reading a book.",
+[
+"I read a book every day.",
+"I am reading a book."
+]
+],
+[
+"Did you hear the storm?",
+"¿Escuchaste la tormenta?",
+"Yes! I was sleeping when the thunder woke me up.",
+[
+"Yes, I am sleeping.",
+"Yes, I sleep."
+]
+],
+[
+"What happened next?",
+"¿Qué pasó después?",
+"The lights went out and we looked for a flashlight.",
+[
+"The lights go out.",
+"The lights are going out."
+]
+]
+]
+},
+"u15": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"You ___ eat so much candy. It is bad for your teeth.",
+"shouldn't",
+[
+"shouldn't",
+"don't have to",
+"must"
+]
+],
+[
+"Drivers ___ stop at a red light.",
+"must",
+[
+"must",
+"shouldn't",
+"don't have to"
+]
+],
+[
+"Do you ___ to wear a uniform?",
+"have",
+[
+"have",
+"has",
+"must"
+]
+],
+[
+"He ___ get up early tomorrow. It is a holiday.",
+"doesn't have to",
+[
+"mustn't",
+"doesn't have to",
+"don't have to"
+]
+]
+],
+"dialog": [
+[
+"I have a headache. What should I do?",
+"Me duele la cabeza. ¿Qué debería hacer?",
+"You should drink water and rest.",
+[
+"You must to rest.",
+"You should resting."
+]
+],
+[
+"Can I use my phone in class?",
+"¿Puedo usar el teléfono en clase?",
+"No, you mustn't. It's a school rule.",
+[
+"No, you don't have to.",
+"Yes, you must."
+]
+],
+[
+"Do I have to bring my book tomorrow?",
+"¿Tengo que traer mi libro mañana?",
+"Yes, you have to bring it.",
+[
+"Yes, you must to bring it.",
+"Yes, you should bringing it."
+]
+]
+]
+},
+"u16": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"If you ___ hard, you will pass.",
+"study",
+[
+"study",
+"will study",
+"studied"
+]
+],
+[
+"If it is sunny, we ___ to the beach.",
+"will go",
+[
+"go",
+"will go",
+"went"
+]
+],
+[
+"If you don't hurry, you ___ miss the bus.",
+"will",
+[
+"will",
+"are",
+"do"
+]
+],
+[
+"She will be happy if you ___ her.",
+"call",
+[
+"call",
+"will call",
+"called"
+]
+]
+],
+"dialog": [
+[
+"What will you do if it rains on Saturday?",
+"¿Qué harás si llueve el sábado?",
+"If it rains, I will watch movies at home.",
+[
+"If it will rain, I watch movies.",
+"If it rained, I watch movies."
+]
+],
+[
+"And if it is sunny?",
+"¿Y si hace sol?",
+"If it is sunny, I will go to the park.",
+[
+"If it will be sunny, I go.",
+"I went to the park."
+]
+],
+[
+"What will happen if you win the game?",
+"¿Qué pasará si ganan el partido?",
+"If we win, we will celebrate!",
+[
+"If we will win, we celebrate.",
+"We won."
+]
+]
+]
+},
+"u17": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"I ___ to have long hair, but now it is short.",
+"used",
+[
+"use",
+"used",
+"using"
+]
+],
+[
+"Did you use to ___ the bus to school?",
+"take",
+[
+"take",
+"took",
+"taking"
+]
+],
+[
+"We didn't ___ to have a computer.",
+"use",
+[
+"use",
+"used",
+"uses"
+]
+],
+[
+"My grandpa used to ___ on a farm.",
+"work",
+[
+"work",
+"worked",
+"working"
+]
+]
+],
+"dialog": [
+[
+"What did you use to do when you were little?",
+"¿Qué hacías cuando eras pequeña?",
+"I used to play with dolls.",
+[
+"I use to play with dolls.",
+"I am playing with dolls."
+]
+],
+[
+"Did you use to be shy?",
+"¿Antes eras tímida?",
+"Yes, I did. But I'm not shy now.",
+[
+"Yes, I used.",
+"Yes, I am."
+]
+],
+[
+"What food didn't you use to like?",
+"¿Qué comida no te gustaba antes?",
+"I didn't use to like vegetables.",
+[
+"I didn't used to like vegetables.",
+"I not like vegetables."
+]
+]
+]
+},
+"u18": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"The girl ___ won the race is my cousin.",
+"who",
+[
+"who",
+"which",
+"where"
+]
+],
+[
+"This is the cake ___ my mom made.",
+"that",
+[
+"that",
+"who",
+"where"
+]
+],
+[
+"Managua is the city ___ I live.",
+"where",
+[
+"who",
+"which",
+"where"
+]
+],
+[
+"I like movies ___ are funny.",
+"which",
+[
+"who",
+"which",
+"where"
+]
+]
+],
+"dialog": [
+[
+"Who was Rubén Darío?",
+"¿Quién fue Rubén Darío?",
+"He was a poet who was born in Nicaragua.",
+[
+"He was a poet which was born in Nicaragua.",
+"He was a poet where was born."
+]
+],
+[
+"What is León?",
+"¿Qué es León?",
+"It is a city where there are many old churches.",
+[
+"It is a city who has churches.",
+"It is a city which there are churches."
+]
+],
+[
+"What is your favorite book?",
+"¿Cuál es tu libro favorito?",
+"It is a book that my teacher gave me.",
+[
+"It is a book who my teacher gave me.",
+"It is a book where my teacher gave me."
+]
+]
+]
+},
+"u19": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"Please turn ___ your phone during the exam.",
+"off",
+[
+"on",
+"off",
+"up"
+]
+],
+[
+"I need to look ___ my glasses.",
+"for",
+[
+"at",
+"for",
+"up"
+]
+],
+[
+"She wants to find ___ more about the volcano.",
+"out",
+[
+"up",
+"out",
+"off"
+]
+],
+[
+"I can't hear the music. Can you turn it ___?",
+"up",
+[
+"up",
+"down",
+"off"
+]
+]
+],
+"dialog": [
+[
+"My phone is dead! What should I do?",
+"¡Mi teléfono no tiene batería! ¿Qué hago?",
+"You should charge it.",
+[
+"You should turn on it.",
+"You should give up."
+]
+],
+[
+"I forgot my password.",
+"Olvidé mi contraseña.",
+"Don't give up. Let's find out how to change it.",
+[
+"Turn off it.",
+"Look it at."
+]
+],
+[
+"Can you turn on the light, please?",
+"¿Puedes encender la luz, por favor?",
+"Sure, I'll turn it on.",
+[
+"Sure, I'll turn on it.",
+"Sure, I'll turn it off."
+]
+]
+]
+},
+"u20": {
+"words": [],
+"phrases": [],
+"drills": [
+[
+"If I ___ a bird, I would fly to Ometepe.",
+"were",
+[
+"am",
+"were",
+"will be"
+]
+],
+[
+"If she had time, she ___ learn French.",
+"would",
+[
+"will",
+"would",
+"does"
+]
+],
+[
+"What ___ you do if you saw a ghost?",
+"would",
+[
+"will",
+"would",
+"do"
+]
+],
+[
+"If we ___ more trees, the air would be cleaner.",
+"planted",
+[
+"plant",
+"planted",
+"will plant"
+]
+]
+],
+"dialog": [
+[
+"What would you do if you had a million dollars?",
+"¿Qué harías si tuvieras un millón de dólares?",
+"I would help my family and travel.",
+[
+"I will help my family.",
+"I help my family."
+]
+],
+[
+"If you could live anywhere, where would you live?",
+"Si pudieras vivir en cualquier lugar, ¿dónde vivirías?",
+"I would live near the beach.",
+[
+"I will live near the beach.",
+"I live near the beach."
+]
+],
+[
+"If you could have any job, what would it be?",
+"Si pudieras tener cualquier trabajo, ¿cuál sería?",
+"I would be a scientist.",
+[
+"I will be a scientist.",
+"I am a scientist."
+]
+]
+]
+}
+};
+window.UNITS.forEach(u => { const x = window.EXTRA[u.id]; if (!x) return;
+  u.words = u.words.concat(x.words); u.phrases = u.phrases.concat(x.phrases);
+  u.grammar.drills = u.grammar.drills.concat(x.drills); u.dialog = x.dialog; });

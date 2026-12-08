@@ -89,7 +89,7 @@ let curUnit = 0;
 
 
 /* ---------- invitación (solo quien tenga un código firmado por el administrador) ---------- */
-const PUBK = {"kty":"EC","crv":"P-256","x":"zxaPqk5KlnTE1iKxyTuXYgpxuOxNSK03va8qDHZfGGQ","y":"E_QdsiOE4LylekPLOIRxO8OrLffIqVg4vtiBF6Czl3g"}; /* llave pública del administrador (Jairo) */
+const PUBK = {"kty":"EC","crv":"P-256","x":"aw6XDPNM5kSCYdlSbNUm_SheqnS33BEZbavFUPyqFyg","y":"HKFjeJ8C-zSBDml-MPbj1sSTEyMkgy2oXjlnEmioK5E"}; /* llave de English Quest; los códigos se crean en el Administrador de accesos */
 const LSg = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
 const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 function devId() { let d = LSg('eq_dev'); if (!d || !/^[A-Z0-9]{8}$/.test(d)) { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8)); d = [...r].map(x => A[x % A.length]).join(''); LSg('eq_dev', d); } return d; }
@@ -116,7 +116,7 @@ function gate(st, info) {
   g.innerHTML = `<div class="wrap" style="text-align:center">
     <img src="icon-192.png" alt="" style="width:96px;height:96px;border-radius:24px;margin:10px auto 6px;display:block">
     <h1 style="font-size:30px">English Quest es solo por invitación</h1>
-    <p class="muted" style="margin:10px 0 16px">Pídele tu invitación a Jairo. Envíale el código de este teléfono:</p>
+    <p class="muted" style="margin:10px 0 16px">Pídele tu invitación a Jairo. Envíale el ID de este teléfono:</p>
     <div class="card" style="padding:16px;font-size:30px;font-weight:900;letter-spacing:3px;color:var(--vio)">${d}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost" id="gCp">📋 Copiar</button><button class="btn" id="gWa">📲 WhatsApp</button></div>
     <label for="gIn" style="display:block;text-align:left;font-weight:800;margin:22px 0 6px">Cuando te llegue la invitación, pégala aquí:</label>
@@ -124,7 +124,7 @@ function gate(st, info) {
     <button class="btn sun full" id="gGo" style="margin-top:12px">Activar</button>
     <p id="gMsg" role="status" style="color:var(--coral);font-weight:800;min-height:1.5em;margin-top:10px">${msg}</p></div>`;
   $('#gCp').onclick = async () => { try { await navigator.clipboard.writeText(d); toast('Código copiado 📋'); } catch (e) { toast(d); } };
-  $('#gWa').onclick = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent('Hola Jairo 👋 Quiero usar English Quest. El código de mi teléfono es: ' + d); };
+  $('#gWa').onclick = () => { location.href = 'https://wa.me/?text=' + encodeURIComponent('Hola Jairo 👋 Quiero usar English Quest. El ID de mi teléfono es: ' + d); };
   $('#gGo').onclick = async () => {
     const v = $('#gIn').value.trim(); if (!v) return;
     const r = await licCheck(v);
@@ -506,7 +506,7 @@ const settings = () => {
   document.querySelectorAll('#speedSeg button').forEach(b => b.classList.toggle('on', +b.dataset.r === S.rate));
   try { $('#expTxt').value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) { $('#expTxt').value = ''; }
   $('#impMsg').textContent = ''; $('#setMsg').textContent = '';
-  if (PUBK && LIC && LIC.st === 'ok' && !$('#licInfo')) $('#vSet .back').insertAdjacentHTML('afterend', `<section class="card set" id="licInfo"><h2>Tu invitación</h2><p style="margin:0">Invitación de <b>${esc(LIC.name)}</b>${LIC.exp ? ` · vence el ${esc(LIC.exp)}` : ' · no vence'}</p><p class="muted" style="margin:6px 0 0;font-size:15px">Código de este teléfono: <b>${devFmt(devId())}</b>. En otro teléfono necesitas una invitación nueva.</p></section>`);
+  if (PUBK && LIC && LIC.st === 'ok' && !$('#licInfo')) $('#vSet .back').insertAdjacentHTML('afterend', `<section class="card set" id="licInfo"><h2>Tu invitación</h2><p style="margin:0">Invitación de <b>${esc(LIC.name)}</b>${LIC.exp ? ` · vence el ${esc(LIC.exp)}` : ' · no vence'}</p><p class="muted" style="margin:6px 0 0;font-size:15px">ID de este teléfono: <b>${devFmt(devId())}</b>. En otro teléfono necesitas una invitación nueva.</p></section>`);
   let n = 0; try { pickVoice(); n = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).length; } catch (e) {}
   $('#voiceInfo').textContent = voice ? `Voz: ${voice.name}` : n ? '' : 'No encontré voces en inglés en este teléfono todavía.';
   $('#unlockBtn').textContent = S.unlockAll ? '🔒 Volver a bloquear unidades' : '🔓 Abrir todas las unidades';
